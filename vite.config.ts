@@ -37,7 +37,7 @@ const localPageAliasPlugin: Plugin = {
 };
 
 export default defineConfig({
-  base: process.env.GITHUB_ACTIONS === 'true' ? '/tape-creer/' : '/',
+  base: process.env.GITHUB_ACTIONS === 'true' ? '/tape-creer-abidjan/' : '/',
   plugins: [react(), localPageAliasPlugin],
   publicDir: 'public',
   build: {
