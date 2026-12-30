@@ -38,33 +38,23 @@ function prepareReveal(element) {
 
 document.querySelectorAll(".service-item").forEach(prepareReveal);
 
-const hero = document.querySelector(".hero");
-if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
-  const driftingElements = [
-    [hero.querySelector(".sticker-one"), 0.22],
-    [hero.querySelector(".sticker-two"), -0.3],
-    [hero.querySelector(".hero-cross"), -0.45],
-    [hero.querySelector(".hero-scribble"), 0.34],
-    [hero.querySelector(".hero-doodle"), -0.18]
-  ];
-  let pointerFrame = 0;
-  hero.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse") return;
-    const rect = hero.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    cancelAnimationFrame(pointerFrame);
-    pointerFrame = requestAnimationFrame(() => {
-      driftingElements.forEach(([element, factor]) => {
-        element.style.translate = `${x * factor * 34}px ${y * factor * 28}px`;
-      });
-    });
-  });
-  hero.addEventListener("pointerleave", () => {
-    cancelAnimationFrame(pointerFrame);
-    driftingElements.forEach(([element]) => { element.style.translate = ""; });
-  });
-}
+const loginDialog = document.getElementById("login-dialog");
+const openLogin = document.getElementById("open-login");
+const closeLogin = document.getElementById("close-login");
+const loginForm = document.getElementById("login-form");
+const loginStatus = document.getElementById("login-status");
+
+openLogin?.addEventListener("click", () => {
+  if (typeof loginDialog?.showModal === "function") loginDialog.showModal();
+});
+closeLogin?.addEventListener("click", () => loginDialog?.close());
+loginDialog?.addEventListener("click", (event) => {
+  if (event.target === loginDialog) loginDialog.close();
+});
+loginForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  loginStatus.textContent = "L’espace membre sera disponible dès l’ouverture du compte.";
+});
 
 const canvas = document.getElementById("tag-canvas");
 const context = canvas.getContext("2d");

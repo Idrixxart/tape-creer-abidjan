@@ -20,7 +20,10 @@
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="header-cta" href="#contact">Parlons projet <span aria-hidden="true">↗</span></a>
+    <div class="header-actions">
+      <button class="header-login" id="open-login" type="button" aria-haspopup="dialog">Se connecter <span aria-hidden="true">↗</span></button>
+      <a class="header-cta" href="#contact">Parlons projet <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
 
   <main>
@@ -48,6 +51,21 @@
         </div>
         <div class="hero-footer"><span>Communication · Design · Image</span><span>05°20' N — 04°01' O</span></div>
       </div>
+
+      <section class="cover-gallery" aria-label="Aperçus de créations">
+        <figure>
+          <img src="%BASE_URL%assets/images/danse.jpg" alt="Danseur en mouvement">
+          <figcaption>Danse <span>Geste</span></figcaption>
+        </figure>
+        <figure>
+          <img src="%BASE_URL%assets/images/musique.jpg" alt="Musicien sur scène">
+          <figcaption>Musique <span>Son</span></figcaption>
+        </figure>
+        <figure>
+          <img src="%BASE_URL%assets/images/cinema.jpg" alt="Image cinématographique">
+          <figcaption>Cinéma <span>Image</span></figcaption>
+        </figure>
+      </section>
 
       <section class="gallery-section" aria-labelledby="gallery-title">
         <div class="section-topline">
@@ -134,6 +152,25 @@
       </form>
     </section>
   </main>
+
+  <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-title">
+    <button class="login-close" id="close-login" type="button" aria-label="Fermer">×</button>
+    <p class="eyebrow"><span class="eyebrow-mark"></span> Espace membre</p>
+    <h2 id="login-title">Se connecter</h2>
+    <p>Accédez à votre espace Tapé Créer pour retrouver vos projets et favoris.</p>
+    <form id="login-form">
+      <label class="field">
+        <span>Adresse e-mail</span>
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label class="field">
+        <span>Mot de passe</span>
+        <input name="password" type="password" autocomplete="current-password" minlength="6" required>
+      </label>
+      <button class="button button-dark login-submit" type="submit">Connexion <span aria-hidden="true">↗</span></button>
+      <p class="login-status" id="login-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
 
   <footer class="site-footer">
     <a class="footer-brand" href="#accueil" aria-label="Tapé Créer, accueil">
