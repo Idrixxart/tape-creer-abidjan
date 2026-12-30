@@ -96,6 +96,193 @@ button { color: inherit; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 @keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(233, 216, 189, .1), 0 0 14px rgba(233, 216, 189, .95); } }
 @keyframes star-turn { to { transform: rotate(360deg); } }
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes title-reveal {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-18px); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateX(0); }
+}
+@keyframes soft-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0); }
+  50% { transform: translate3d(0, -10px, 0) rotate(3deg); }
+}
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes sound-pulse {
+  0%, 100% { transform: scaleX(1) scaleY(.55) rotate(-25deg); }
+  50% { transform: scaleX(.92) scaleY(.62) rotate(-25deg); }
+}
+@keyframes card-shine {
+  0% { transform: translateX(-150%) rotate(18deg); }
+  100% { transform: translateX(150%) rotate(18deg); }
+}
+@keyframes border-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(233, 216, 189, 0); }
+  50% { box-shadow: 0 0 24px rgba(233, 216, 189, .18); }
+}
+
+/* Motion and visual feedback */
+.brand img {
+  animation: soft-float 5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.hero .eyebrow {
+  animation: intro-rise .75s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.hero h1 {
+  animation: title-reveal 1.05s cubic-bezier(.2,.75,.25,1) .12s both;
+}
+
+.hero-foot {
+  animation: intro-rise .8s cubic-bezier(.2,.75,.25,1) .38s both;
+}
+
+.scene-wrap {
+  animation: intro-rise 1s cubic-bezier(.2,.75,.25,1) .25s both;
+}
+
+.scene-ring {
+  will-change: transform;
+}
+
+.scene-ring-one {
+  animation: orbit 22s linear infinite;
+}
+
+.scene-ring-two {
+  animation: orbit 30s linear infinite reverse;
+}
+
+.circle-link,
+.nav-cta,
+.under-link,
+.talent-cta,
+.submit-button,
+.dialog-contact {
+  position: relative;
+  overflow: hidden;
+}
+
+.circle-link::after,
+.nav-cta::after,
+.under-link::after,
+.talent-cta::after,
+.submit-button::after,
+.dialog-contact::after {
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: -30%;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(244, 235, 221, .38), transparent);
+  content: "";
+  transform: translateX(-220%) rotate(18deg);
+  pointer-events: none;
+}
+
+.circle-link:hover::after,
+.nav-cta:hover::after,
+.under-link:hover::after,
+.talent-cta:hover::after,
+.submit-button:hover::after,
+.dialog-contact:hover::after {
+  animation: card-shine .75s ease;
+}
+
+.universe-card {
+  isolation: isolate;
+}
+
+.universe-card::after {
+  position: absolute;
+  z-index: 1;
+  top: -30%;
+  bottom: -30%;
+  left: -35%;
+  width: 24%;
+  background: linear-gradient(90deg, transparent, rgba(244, 235, 221, .24), transparent);
+  content: "";
+  transform: translateX(-220%) rotate(18deg);
+  pointer-events: none;
+}
+
+.universe-card:hover::after {
+  animation: card-shine .9s ease;
+}
+
+.universe-card:hover .universe-visual img,
+.production-card:hover .production-art img,
+.news-card:hover img {
+  transform: scale(1.055);
+}
+
+.dance-shape {
+  animation: soft-float 7s ease-in-out infinite;
+}
+
+.dance-line,
+.visual-shape,
+.style-type,
+.live-circle i {
+  will-change: transform;
+}
+
+.dance-line {
+  animation: orbit 18s linear infinite;
+}
+
+.visual-shape {
+  animation: soft-float 6s ease-in-out infinite reverse;
+}
+
+.style-asterisk {
+  animation: star-turn 18s linear infinite;
+}
+
+.live-circle i {
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.live-circle i:nth-child(2) {
+  animation-delay: .45s;
+}
+
+.sound-disc {
+  animation: sound-pulse 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.film-frame i {
+  transition: transform .45s cubic-bezier(.2,.75,.25,1), background .45s ease;
+}
+
+.production-card:hover .film-frame i {
+  transform: scaleY(.82) translateY(-5px);
+  background: rgba(233, 216, 189, .12);
+}
+
+.production-card:hover .art-dancer {
+  animation: soft-float 1.8s ease-in-out infinite;
+}
+
+.news-card,
+.talent-art,
+.production-art,
+.project-dialog,
+.auth-dialog {
+  animation-timeline: view();
+}
+
+.submit-button:focus-visible,
+.nav-cta:focus-visible,
+.filter-button:focus-visible {
+  animation: border-glow 1.8s ease-in-out infinite;
+}
 
 .section-pad { padding-right: 10.1%; padding-left: 10.1%; }
 .section-top { display: flex; align-items: center; gap: 15px; color: #908d96; font-size: 11px; letter-spacing: .1em; }
