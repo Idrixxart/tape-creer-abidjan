@@ -1,313 +1,146 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-contact-endpoint="">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171411">
-  <meta name="description" content="TAPÉ CRÉER est un label de production culturelle et artistique qui fait grandir les voix, les gestes et les idées de la nouvelle scène.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="TAPÉ CRÉER — Les idées prennent corps">
-  <meta property="og:description" content="Un label indépendant. Des cultures vivantes. Une nouvelle scène à faire entendre.">
-  <meta property="og:image" content="%BASE_URL%assets/og-image.svg">
-  <title>TAPÉ CRÉER — Label de production culturelle</title>
-  <link rel="icon" type="image/svg+xml" href="%BASE_URL%assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f06b2d">
+  <meta name="description" content="Tapé Créer, agence de communication et de création à Abidjan.">
+  <title>Tapé Créer — Agence de création à Abidjan</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="%BASE_URL%assets/styles.css">
+  <script src="%BASE_URL%assets/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
-    <a class="brand" href="#accueil" aria-label="TAPÉ CRÉER, accueil">
-      <img src="%BASE_URL%assets/mark.svg" width="38" height="38" alt="">
-      <span>TAPÉ<br>CRÉER<span class="brand-period">.</span></span>
+    <a class="brand" href="#accueil" aria-label="Tapé Créer, accueil">
+      <img class="brand-logo" src="%BASE_URL%assets/logo-tape-creer.svg" alt="Logo Tapé Créer">
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
-      <span></span><span></span>
-    </button>
-    <nav class="primary-nav site-page-nav" id="primary-nav" aria-label="Navigation principale">
-      <a class="site-navigation-link" href="index.html#accueil" aria-current="page">Ma maison</a>
-      <a class="site-navigation-link" href="art.html">Art</a>
-      <a class="site-navigation-link" href="projets.html">Projets</a>
-      <a class="site-navigation-link" href="talents.html">Talents</a>
-      <a class="site-navigation-link" href="actualites.html">Actualités</a>
-      <div class="account-menu">
-        <button class="nav-cta account-trigger" type="button" data-open-auth aria-expanded="false">
-          <img class="account-trigger-avatar" data-account-avatar alt="" hidden>
-          <span class="account-trigger-initial" data-account-initial aria-hidden="true" hidden></span>
-          <span data-account-label>Se connecter</span><span aria-hidden="true" data-account-arrow>↗</span>
-        </button>
-        <div class="account-popover" id="account-popover" hidden>
-          <div class="account-popover-heading">
-            <img class="account-popover-avatar" id="account-popover-avatar" alt="" hidden>
-            <span class="account-popover-initial" id="account-popover-initial" aria-hidden="true" hidden></span>
-            <div><strong id="account-display-name"></strong><span id="account-username"></span></div>
-          </div>
-          <p id="account-email"></p>
-          <a href="index.html#modifier-profil">Modifier mon profil <span aria-hidden="true">↗</span></a>
-          <button type="button" id="account-sign-out">Déconnexion</button>
-        </div>
-      </div>
+    <nav class="tabs" aria-label="Navigation principale">
+      <a href="#accueil" aria-current="page">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <a class="header-cta" href="#contact">Parlons projet <span aria-hidden="true">↗</span></a>
   </header>
 
-  <main id="contenu">
-    <section class="hero" id="accueil" aria-labelledby="hero-title">
-      <div class="hero-grain" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> Label indépendant · Création en mouvement</p>
-        <h1 id="hero-title">TAPÉ<br><span class="hero-title-second">CRÉER<span class="hero-star" aria-hidden="true">✳</span></span></h1>
-        <div class="hero-foot">
-          <p>Les idées prennent corps.<br>La nouvelle scène prend sa place.</p>
-          <a class="circle-link" href="#ma-maison" aria-label="Découvrir le label"><span aria-hidden="true">↓</span></a>
+  <main>
+    <section class="page-section home" id="accueil" aria-labelledby="home-title">
+      <div class="hero">
+        <canvas class="tag-canvas" id="tag-canvas" tabindex="0" aria-label="Mur interactif. Dessine avec une souris ou un doigt. Au clavier, utilise les flèches puis Entrée ou Espace pour taguer."></canvas>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> Studio créatif · Abidjan, Côte d’Ivoire</p>
+          <h1 id="home-title">Les idées<br>font du <span class="outline-word">bruit</span><span class="period">.</span></h1>
+          <p class="hero-intro">On transforme les idées en identités, images et expériences qui marquent les esprits.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#contact">Lancer un projet <span aria-hidden="true">↗</span></a>
+            <button class="button button-ghost" id="clear-wall" type="button">Effacer le mur <span aria-hidden="true">×</span></button>
+          </div>
+          <p class="wall-hint"><span class="hint-ring" aria-hidden="true">✳</span> À toi de jouer : trace sur le mur.</p>
         </div>
-      </div>
-      <div class="scene-wrap" id="maison-scene-slot" data-media-background>
-        <div
-          class="media-sequence media-sequence-hero"
-          data-video-sequence="%BASE_URL%assets/videos/danse-1.mp4|%BASE_URL%assets/videos/danse-2.mp4|%BASE_URL%assets/videos/chant.mp4"
-          data-video-sequence-mobile="%BASE_URL%assets/videos/danse-1-mobile.mp4|%BASE_URL%assets/videos/danse-2-mobile.mp4|%BASE_URL%assets/videos/chant.mp4"
-          aria-hidden="true"
-        >
-          <img class="media-poster" src="%BASE_URL%assets/images/danse.jpg" alt="">
-          <video class="media-sequence-video" muted playsinline preload="none"></video>
-          <video class="media-sequence-video" muted playsinline preload="none"></video>
+        <div class="hero-side" aria-hidden="true">
+          <div class="hero-sticker sticker-one">IDÉES<br>EN MOUVEMENT</div>
+          <div class="hero-sticker sticker-two">ABJ<br>↗</div>
+          <div class="hero-cross">×</div>
+          <div class="hero-scribble">CRÉER<br>≠ COPIER</div>
+          <svg class="hero-doodle" viewBox="0 0 220 100" fill="none">
+            <path d="M7 72C36 17 51 98 82 48S119 14 139 57 178 82 213 25" />
+          </svg>
         </div>
-        <div class="scene-ring scene-ring-one" aria-hidden="true"></div>
-        <div class="scene-ring scene-ring-two" aria-hidden="true"></div>
-        <div class="scene-caption"><span>01 — 06</span><span>UNE SCÈNE<br>EN MOUVEMENT</span></div>
+        <div class="hero-footer"><span>Communication · Design · Image</span><span>05°20' N — 04°01' O</span></div>
       </div>
-      <div class="hero-bottomline"><span>ABIDJAN · AFRIQUE · PARTOUT</span><span>SON · IMAGE · MOUVEMENT</span><span>SCROLL POUR EXPLORER ↓</span></div>
-    </section>
 
-    <div class="ticker" aria-label="Créer, produire, transmettre">
-      <div class="ticker-track" aria-hidden="true">
-        <span>CRÉER</span><b>✳</b><span>PRODUIRE</span><b>✳</b><span>TRANSMETTRE</span><b>✳</b><span>CRÉER</span><b>✳</b><span>PRODUIRE</span><b>✳</b><span>TRANSMETTRE</span><b>✳</b>
-      </div>
-    </div>
-
-    <section class="about section-pad" id="ma-maison">
-      <div class="section-top"><span class="section-index">01 / LE LABEL</span><span class="section-rule"></span><span class="section-note">NÉ DE L'ENVIE DE FAIRE</span></div>
-      <div class="about-grid">
-        <h2>On ne demande<br>pas la place.<br><em>On la crée.</em></h2>
-        <div class="about-copy">
-          <p class="lead">TAPÉ CRÉER est un label de production culturelle et artistique qui accompagne celles et ceux qui font bouger les lignes.</p>
-          <p>À la croisée des cultures urbaines, des arts et du numérique, nous imaginons des projets vivants — de la première idée à la rencontre avec le public. Un espace pour tenter, collaborer et faire émerger les talents d'aujourd'hui.</p>
-          <a class="under-link" href="#art">Entrer dans nos univers <span aria-hidden="true">↘</span></a>
+      <section class="gallery-section" aria-labelledby="gallery-title">
+        <div class="section-topline">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> Le terrain de jeu</p>
+          <span class="small-index">01 — EXPLORATIONS</span>
         </div>
-      </div>
-      <div class="about-stamp" aria-hidden="true"><span>FAIRE<br>PLACE<br>AU VIVANT</span><i>✳</i></div>
-    </section>
-
-    <section class="univers section-pad" id="art">
-      <div class="section-top"><span class="section-index">02 / NOS UNIVERS</span><span class="section-rule"></span><span class="section-note">SIX FORMES, MILLE VOIX</span></div>
-      <div class="univers-heading"><h2>Un terrain<br><em>sans frontières.</em></h2><p>Les disciplines se croisent.<br>Les idées aussi.</p></div>
-      <div class="universe-grid">
-        <article class="universe-card universe-dance"><span class="universe-number">01</span><div class="universe-visual" aria-hidden="true"><img src="%BASE_URL%assets/images/danse.jpg" alt="" loading="lazy" decoding="async"></div><h3>Danse<br>&amp; mouvement</h3><span class="universe-mark">↗</span></article>
-        <article class="universe-card universe-music"><span class="universe-number">02</span><div class="universe-visual" aria-hidden="true"><img src="%BASE_URL%assets/images/musique.jpg" alt="" loading="lazy" decoding="async"></div><h3>Musique<br>&amp; production</h3><span class="universe-mark">↗</span></article>
-        <article class="universe-card universe-visuals"><span class="universe-number">03</span><div class="universe-visual" aria-hidden="true"><img src="%BASE_URL%assets/images/arts-visuels.jpg" alt="" loading="lazy" decoding="async"></div><h3>Arts visuels<br>&amp; design</h3><span class="universe-mark">↗</span></article>
-        <article class="universe-card universe-film"><span class="universe-number">04</span><div class="universe-visual" aria-hidden="true"><img src="%BASE_URL%assets/images/cinema.jpg" alt="" loading="lazy" decoding="async"></div><h3>Image<br>&amp; cinéma</h3><span class="universe-mark">↗</span></article>
-        <article class="universe-card universe-style"><span class="universe-number">05</span><div class="universe-visual" aria-hidden="true"><img src="%BASE_URL%assets/images/cultures-urbaines.jpg" alt="" loading="lazy" decoding="async"></div><h3>Mode<br>&amp; cultures urbaines</h3><span class="universe-mark">↗</span></article>
-        <article class="universe-card universe-live"><span class="universe-number">06</span><div class="universe-visual" aria-hidden="true"><img src="%BASE_URL%assets/images/concert.jpg" alt="" loading="lazy" decoding="async"></div><h3>Scène<br>&amp; événementiel</h3><span class="universe-mark">↗</span></article>
-      </div>
-    </section>
-
-    <section class="art-gallery section-pad" id="galerie-art">
-      <div class="section-top"><span class="section-index">02 BIS / ART</span><span class="section-rule"></span><span class="section-note">LE MUR DES CRÉATIONS</span></div>
-      <div class="art-gallery-heading"><h2>Des pratiques<br><em>qui se répondent.</em></h2><p>Un aperçu des œuvres et des regards partagés par la communauté.</p></div>
-      <div class="art-scene-stage" id="art-scene-slot" data-media-background role="img" aria-label="Galerie artistique en mouvement">
-        <div
-          class="media-sequence media-sequence-stage"
-          data-video-sequence="%BASE_URL%assets/videos/danse-2.mp4|%BASE_URL%assets/videos/peinture.mp4|%BASE_URL%assets/videos/chant.mp4"
-          data-video-sequence-mobile="%BASE_URL%assets/videos/danse-2-mobile.mp4|%BASE_URL%assets/videos/peinture-mobile.mp4|%BASE_URL%assets/videos/chant.mp4"
-          aria-hidden="true"
-        >
-          <img class="media-poster" src="%BASE_URL%assets/images/arts-visuels.jpg" alt="" loading="lazy" decoding="async">
-          <video class="media-sequence-video" muted playsinline preload="none"></video>
-          <video class="media-sequence-video" muted playsinline preload="none"></video>
+        <div class="gallery-heading">
+          <h2 id="gallery-title">Mur d’<span>idées</span></h2>
+          <p>Un laboratoire visuel fait de formes, de mots et de couleurs. Des explorations graphiques, pas des projets clients.</p>
         </div>
-        <span class="scene-stage-index">ART / 001</span>
-        <span class="scene-stage-note">MATIÈRE, GESTE<br>ET IMAGE</span>
-      </div>
-      <div class="art-feed" id="art-feed" aria-live="polite">
-        <p class="feed-empty">La galerie se construit. Les premières œuvres apparaîtront ici.</p>
-      </div>
-      <a class="under-link" href="art.html#creations">Découvrir les œuvres <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <section class="productions section-pad" id="projets">
-      <div
-        class="media-sequence media-sequence-section"
-        data-video-sequence="%BASE_URL%assets/videos/peinture.mp4|%BASE_URL%assets/videos/tournage.mp4|%BASE_URL%assets/videos/concert.mp4"
-        data-video-sequence-mobile="%BASE_URL%assets/videos/peinture-mobile.mp4|%BASE_URL%assets/videos/tournage.mp4|%BASE_URL%assets/videos/concert-mobile.mp4"
-        aria-hidden="true"
-      >
-        <img class="media-poster" src="%BASE_URL%assets/images/arts-visuels.jpg" alt="" loading="lazy" decoding="async">
-        <video class="media-sequence-video" muted playsinline preload="none"></video>
-        <video class="media-sequence-video" muted playsinline preload="none"></video>
-      </div>
-      <div class="section-top"><span class="section-index">03 / NOS PRODUCTIONS</span><span class="section-rule"></span><span class="section-note">DES IDÉES QUI SE PARTAGENT</span></div>
-      <div class="production-heading"><h2>La création<br><em>en action.</em></h2><div class="production-intro"><p>Des premières recherches aux moments partagés avec le public, chaque production ouvre un nouveau terrain de jeu.</p><div class="filter-list" role="group" aria-label="Filtrer les productions"><button class="filter-button is-active" type="button" data-filter="tout" aria-pressed="true">Tout</button><button class="filter-button" type="button" data-filter="scene" aria-pressed="false">Scène</button><button class="filter-button" type="button" data-filter="son" aria-pressed="false">Son</button><button class="filter-button" type="button" data-filter="image" aria-pressed="false">Image</button></div></div></div>
-      <div class="project-scene-stage" id="project-scene-slot" data-media-background role="img" aria-label="Vidéo de création artistique et de tournage">
-        <div
-          class="media-sequence media-sequence-stage"
-          data-video-sequence="%BASE_URL%assets/videos/danse-1.mp4"
-          data-video-sequence-mobile="%BASE_URL%assets/videos/danse-1-mobile.mp4"
-          aria-hidden="true"
-        >
-          <img class="media-poster" src="%BASE_URL%assets/images/danse.jpg" alt="" loading="lazy" decoding="async">
-          <video class="media-sequence-video" muted playsinline preload="none"></video>
-          <video class="media-sequence-video" muted playsinline preload="none"></video>
+        <div class="gallery-tools">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="gallery-search" type="search" placeholder="Chercher un visuel…" aria-label="Chercher un visuel">
+            <kbd>/</kbd>
+          </label>
+          <div class="filter-list" id="gallery-filters" aria-label="Filtrer par catégorie"></div>
         </div>
-        <span class="scene-stage-index">PROJET / 001</span>
-        <span class="scene-stage-note">IDÉES EN<br>CONSTRUCTION</span>
-      </div>
-      <div class="production-grid">
-        <button class="production-card production-card-wide" type="button" data-category="scene" data-title="Corps en liberté" data-description="Une piste chorégraphique autour du geste libre et de l’énergie collective." aria-label="Découvrir la piste créative Corps en liberté">
-          <span class="production-art art-dance"><span class="art-dancer" aria-hidden="true">✳</span><span class="art-vertical">GESTE · ESPACE · ÉNERGIE</span><span class="art-project-name">CORPS<br>EN LIBERTÉ</span></span>
-          <span class="production-meta"><span><strong>Corps en liberté</strong><small>Étude chorégraphique · Scène</small></span><span class="production-arrow">↗</span></span>
-        </button>
-        <button class="production-card" type="button" data-category="son" data-title="Sons d'ici" data-description="Une piste sonore entre rythmes d’aujourd’hui et mémoire musicale." aria-label="Découvrir la piste créative Sons d’ici">
-          <span class="production-art art-sound"><span class="sound-disc" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-title">SONS<br>D'ICI</span><span class="sound-label">LAB / 001</span></span>
-          <span class="production-meta"><span><strong>Sons d'ici</strong><small>Laboratoire sonore · Musique</small></span><span class="production-arrow">↗</span></span>
-        </button>
-        <button class="production-card" type="button" data-category="image" data-title="Futur populaire" data-description="Une piste graphique sur les futurs que nous inventons ensemble." aria-label="Découvrir la piste créative Futur populaire">
-          <span class="production-art art-poster"><span class="poster-sun" aria-hidden="true"></span><span class="poster-type">FUTUR<br>POPULAIRE</span><span class="poster-serial">TC—003 / EXPLORATION VISUELLE</span></span>
-          <span class="production-meta"><span><strong>Futur populaire</strong><small>Recherche visuelle · Image</small></span><span class="production-arrow">↗</span></span>
-        </button>
-      </div>
-      <p class="production-disclaimer">Ces pistes illustrent le travail du label ; retrouvez les productions publiées sur la page Projets.</p>
-      <a class="under-link" href="projets.html">Voir les productions du label <span aria-hidden="true">↗</span></a>
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>Aucun visuel trouvé. Essaie une autre recherche.</p>
+        <div class="gallery-footer"><span>Une idée prend forme quand on la partage.</span><a href="#contact">On crée la tienne <span aria-hidden="true">↗</span></a></div>
+      </section>
     </section>
 
-    <section class="talents section-pad" id="artistes">
-      <div class="section-top"><span class="section-index">04 / NOS TALENTS</span><span class="section-rule"></span><span class="section-note">LA SCÈNE EST À VOUS</span></div>
-      <div class="talent-directory" id="talent-directory" aria-live="polite"><p class="feed-empty">Les profils apparaîtront avec les premières créations publiques.</p></div>
-      <a class="under-link" href="talents.html">Rencontrer les talents <span aria-hidden="true">↗</span></a>
-      <div class="talent-grid">
-        <div class="talent-copy"><h2>Le prochain<br>visage, c'est<br><em>peut-être vous.</em></h2><p>On croit aux idées qui démarrent petit et aux voix qu'on n'a pas encore entendues. TAPÉ CRÉER ouvre son espace aux artistes, danseurs, musiciens et créateurs qui ont quelque chose à proposer.</p><a class="talent-cta" href="talents.html#candidature">Présentez votre candidature <span aria-hidden="true">↗</span></a></div>
-        <div class="talent-art" aria-label="Composition typographique pour les nouveaux talents" role="img"><span class="talent-orbit"></span><span class="talent-type">À<br>VOUS<br>DE JOUER<span>✳</span></span><span class="talent-caption">TAPÉ CRÉER<br>APPEL À TALENTS / 001</span></div>
+    <section class="page-section services-page" id="services" aria-labelledby="services-title" hidden>
+      <div class="page-heading">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> De l’idée à l’impact</p>
+        <h1 id="services-title">Faire simple.<br><span class="outline-word">Faire fort.</span></h1>
+        <p>De la première esquisse au dernier export, on donne forme aux idées et on les fait circuler.</p>
+        <span class="heading-graffiti" aria-hidden="true">ON Y VA !</span>
       </div>
+      <div class="service-list">
+        <article class="service-item">
+          <span class="service-num">01</span><div><h2>Identité visuelle</h2><p>Univers de marque, système graphique, typographie et déclinaisons.</p></div><span class="service-mark" aria-hidden="true">✳</span>
+        </article>
+        <article class="service-item">
+          <span class="service-num">02</span><div><h2>Motion design</h2><p>Animation, formats sociaux, habillage et narration en mouvement.</p></div><span class="service-mark" aria-hidden="true">↗</span>
+        </article>
+        <article class="service-item">
+          <span class="service-num">03</span><div><h2>Audiovisuel</h2><p>Conception, tournage et montage pour donner vie à vos histoires.</p></div><span class="service-mark" aria-hidden="true">▶</span>
+        </article>
+        <article class="service-item">
+          <span class="service-num">04</span><div><h2>Communication digitale</h2><p>Contenus, campagnes et prises de parole pensées pour vos publics.</p></div><span class="service-mark" aria-hidden="true">#</span>
+        </article>
+        <article class="service-item">
+          <span class="service-num">05</span><div><h2>Print</h2><p>Affiches, édition et supports imprimés conçus pour être remarqués.</p></div><span class="service-mark" aria-hidden="true">▧</span>
+        </article>
+        <article class="service-item">
+          <span class="service-num">06</span><div><h2>Web</h2><p>Sites vitrines rapides, accessibles et pensés d’abord pour le mobile.</p></div><span class="service-mark" aria-hidden="true">⌘</span>
+        </article>
+      </div>
+      <div class="services-cta"><p>Un brief précis ou juste une intuition ?</p><a class="button button-dark" href="#contact">Parlons-en <span aria-hidden="true">↗</span></a></div>
     </section>
 
-    <section class="actualites section-pad" id="actualites">
-      <div class="section-top"><span class="section-index">05 / ACTUALITÉS</span><span class="section-rule"></span><span class="section-note">CE QUI SE PRÉPARE</span></div>
-      <div class="news-heading"><h2>À suivre<br><em>de près.</em></h2><p>Le label se construit avec vous.<br>Les prochaines annonces arrivent.</p></div>
-      <div class="news-grid">
-        <article class="news-card"><span class="news-tag">ANNONCES</span><span class="news-graphic news-graphic-one" aria-hidden="true">✳</span><h3>Les nouvelles<br>du label.</h3><p>Les annonces et les rendez-vous de TAPÉ CRÉER.</p><a href="actualites.html" aria-label="Voir les actualités du label">Voir les actualités <span aria-hidden="true">↗</span></a></article>
-        <article class="news-card"><span class="news-tag">COULISSES</span><span class="news-graphic news-graphic-two" aria-hidden="true">TC.</span><h3>En coulisses<br>de la création.</h3><p>Les histoires qui accompagnent les productions.</p><a href="actualites.html" aria-label="Lire les actualités et les coulisses">Lire le journal <span aria-hidden="true">↗</span></a></article>
-        <article class="news-card"><span class="news-tag">RENDEZ-VOUS</span><span class="news-graphic news-graphic-three" aria-hidden="true">↗</span><h3>La suite<br>se prépare.</h3><p>Retrouvez ici les prochaines publications du label.</p><a href="actualites.html" aria-label="Découvrir les prochaines annonces">Découvrir les annonces <span aria-hidden="true">↗</span></a></article>
+    <section class="page-section contact-page" id="contact" aria-labelledby="contact-title" hidden>
+      <div class="contact-intro">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> Le prochain chapitre</p>
+        <h1 id="contact-title">On part<br>de <span class="outline-word">quoi&nbsp;?</span></h1>
+        <p>Raconte-nous ton idée, même si elle n’est pas encore tout à fait claire. On revient vers toi pour la suite.</p>
+        <div class="contact-stamp" aria-hidden="true">À<br>BIENTÔT<br>ABJ ✳</div>
       </div>
-    </section>
-
-    <section class="member-space section-pad" id="espace-utilisateur" hidden>
-      <div class="section-top"><span class="section-index">ESPACE UTILISATEUR</span><span class="section-rule"></span><span class="section-note" id="member-email"></span></div>
-      <div class="member-heading"><h2>Votre espace<br><em>de création.</em></h2><button class="logout-button" id="sign-out" type="button">Déconnexion <span aria-hidden="true">↗</span></button></div>
-      <div class="member-layout">
-        <nav class="member-nav" aria-label="Navigation de l’espace utilisateur">
-          <button type="button" data-panel="dashboard-panel" aria-current="page">Tableau de bord</button>
-          <button type="button" data-panel="profile-panel">Mon profil</button>
-          <button type="button" data-panel="creative-panel">Mon espace créatif</button>
-          <button type="button" data-panel="favorites-panel">Mes favoris</button>
-          <button type="button" data-panel="notifications-panel">Notifications <span class="notification-count" id="notification-count"></span></button>
-        </nav>
-        <div class="member-panels">
-          <section class="member-panel" id="dashboard-panel" aria-labelledby="dashboard-title">
-            <p class="panel-kicker">VOTRE ACTIVITÉ</p><h3 id="dashboard-title">Bonjour, <span id="member-name">créateur·ice</span></h3>
-            <div class="dashboard-stats"><article><strong id="entry-count">0</strong><span>Créations</span></article><article><strong id="favorite-count">0</strong><span>Favoris</span></article><article><strong id="request-count">0</strong><span>Collaborations</span></article></div>
-            <div class="panel-block"><h4>Mes activités récentes</h4><div id="activity-list"><p class="feed-empty">Vos activités apparaîtront ici.</p></div></div>
-          </section>
-          <section class="member-panel" id="profile-panel" aria-labelledby="profile-title" hidden>
-            <p class="panel-kicker">VOTRE IDENTITÉ</p><h3 id="profile-title">Mon profil</h3>
-            <form class="profile-form" id="profile-form">
-              <label for="profile-name">Nom affiché</label><input id="profile-name" name="display_name" maxlength="80" required>
-              <label for="profile-username">Nom d’utilisateur</label><input id="profile-username" name="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username">
-              <label for="profile-bio">Biographie</label><textarea id="profile-bio" name="bio" maxlength="500" rows="4"></textarea>
-              <label for="profile-avatar">Photo de profil</label><div class="profile-avatar-preview" id="profile-avatar-preview" aria-live="polite"></div><input id="profile-avatar" name="avatar" type="file" accept="image/png,image/jpeg,image/webp">
-              <label for="profile-password">Nouveau mot de passe <span>(facultatif, 8 caractères minimum)</span></label><input id="profile-password" name="password" type="password" minlength="8" autocomplete="new-password">
-              <label class="checkbox-label"><input id="profile-public" name="is_public" type="checkbox" checked> Rendre mon profil visible dans la galerie des talents</label>
-              <button class="submit-button" type="submit">Enregistrer mon profil <span aria-hidden="true">↗</span></button><p class="form-note" id="profile-status" role="status" aria-live="polite"></p>
-            </form>
-          </section>
-          <section class="member-panel" id="creative-panel" hidden aria-labelledby="creative-title">
-            <p class="panel-kicker">ATELIER PERSONNEL</p><h3 id="creative-title">Mes créations</h3>
-            <form class="creation-form" id="creation-form">
-              <input name="entry_id" type="hidden">
-              <label for="creation-type">Type</label><select id="creation-type" name="entry_type" required><option value="artwork">Œuvre / création</option><option value="project">Projet / collaboration</option></select>
-              <label for="creation-title">Titre</label><input id="creation-title" name="title" maxlength="100" required>
-              <label for="creation-category">Discipline</label><select id="creation-category" name="category" required><option>Dessin</option><option>Danse</option><option>Musique</option><option>Graphisme</option><option>Motion design</option><option>Photographie</option><option>Audiovisuel</option><option>Mode</option><option>Événementiel</option><option>Collaboration</option><option>Autre</option></select>
-              <label for="creation-description">Description</label><textarea id="creation-description" name="description" rows="4" maxlength="4000"></textarea>
-              <label for="creation-media">Image, audio ou vidéo (20 Mo maximum)</label><input id="creation-media" name="media" type="file" accept="image/jpeg,image/png,image/webp,image/gif,audio/mpeg,audio/mp4,video/mp4,video/webm">
-              <label for="creation-status">Publication</label><select id="creation-status" name="status"><option value="draft">Enregistrer en brouillon</option><option value="published">Publier maintenant</option></select>
-              <div class="form-actions"><button class="submit-button" type="submit">Enregistrer <span aria-hidden="true">↗</span></button><button class="cancel-edit" id="cancel-edit" type="button" hidden>Annuler la modification</button></div>
-              <p class="form-note" id="creation-status-message" role="status" aria-live="polite"></p>
-            </form>
-            <div class="panel-block"><h4>Mes projets et créations</h4><div class="member-entry-list" id="member-entry-list"><p class="feed-empty">Vous n’avez pas encore publié de création.</p></div></div>
-          </section>
-          <section class="member-panel" id="favorites-panel" hidden aria-labelledby="favorites-title">
-            <p class="panel-kicker">COLLECTION PERSONNELLE</p><h3 id="favorites-title">Mes favoris</h3><div class="art-feed" id="favorites-feed"><p class="feed-empty">Les œuvres que vous aimez apparaîtront ici.</p></div>
-          </section>
-          <section class="member-panel" id="notifications-panel" hidden aria-labelledby="notifications-title">
-            <p class="panel-kicker">LES DERNIÈRES NOUVELLES</p><h3 id="notifications-title">Notifications</h3><div class="notification-list" id="notification-list"><p class="feed-empty">Aucune notification.</p></div>
-            <div class="panel-block"><h4>Demandes de collaboration</h4><div class="collaboration-list" id="collaboration-list"><p class="feed-empty">Aucune demande en attente.</p></div></div>
-          </section>
+      <form class="project-form" id="project-form">
+        <div class="field-row">
+          <label class="field"><span>Ton nom <b>*</b></span><input name="name" autocomplete="name" minlength="2" maxlength="80" required></label>
+          <label class="field"><span>Ton e-mail <b>*</b></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
         </div>
-      </div>
-    </section>
-
-    <section class="contact section-pad" id="contact">
-      <div class="section-top"><span class="section-index">06 / CONTACT</span><span class="section-rule"></span><span class="section-note">LE DÉBUT DE QUELQUE CHOSE</span></div>
-      <div class="contact-grid"><div><h2>On fait<br><em>quelque chose ?</em></h2><p class="contact-lead">Une idée, une scène, une collaboration ?<br>On est là pour en parler.</p><a class="contact-email" href="mailto:" data-contact-email> <span aria-hidden="true">↗</span></a></div>
-        <form class="contact-form" id="contact-form" action="api/contact.php" method="post">
-          <label class="contact-trap" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label>
-          <label for="contact-name">Votre nom</label><input id="contact-name" name="name" autocomplete="name" maxlength="160" required>
-          <label for="contact-email">Votre adresse e-mail</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-          <label for="contact-subject">Vous nous contactez pour</label><select id="contact-subject" name="subject" required><option value="" selected disabled>Choisir un sujet</option><option>Proposer un projet artistique</option><option>Imaginer une collaboration</option><option>Parler d'une production</option><option>Autre idée</option></select>
-          <label for="contact-message">Quelques mots sur votre idée</label><textarea id="contact-message" name="message" rows="4" maxlength="10000" required></textarea>
-          <input name="started_at" type="hidden" value="">
-          <button class="submit-button" type="submit">Envoyer mon message <span aria-hidden="true">↗</span></button>
-          <p class="form-note" id="form-status" role="status" aria-live="polite">Votre message sera envoyé à l’équipe TAPÉ CRÉER.</p>
-        </form>
-      </div>
-      <div class="social-row"><span>RETROUVEZ LE LABEL</span><div class="social-links"><span>Instagram · bientôt</span><span>YouTube · bientôt</span><span>TikTok · bientôt</span></div></div>
+        <div class="field-row">
+          <label class="field"><span>Téléphone <small>(facultatif)</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+          <label class="field"><span>Service qui t’intéresse <b>*</b></span>
+            <select name="service" required>
+              <option value="">Choisir un service</option>
+              <option>Identité visuelle</option><option>Motion design</option><option>Audiovisuel</option>
+              <option>Communication digitale</option><option>Print</option><option>Web</option><option>Autre idée</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>Ton idée <b>*</b></span><textarea name="message" minlength="10" maxlength="2000" rows="5" placeholder="Le contexte, l’envie, le délai… tout ce qui peut nous aider à imaginer la suite." required></textarea></label>
+        <label class="honeypot" aria-hidden="true">Ne pas remplir<input name="company_website" tabindex="-1" autocomplete="off"></label>
+        <div class="form-end">
+          <p class="form-note">Les champs marqués <b>*</b> sont obligatoires. Tes coordonnées servent uniquement à répondre à cette demande.</p>
+          <button class="button button-dark" type="submit">Envoyer le brief <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
-  <footer class="site-footer"><a class="footer-brand" href="#accueil">TAPÉ CRÉER<span>.</span></a><p>Les idées prennent corps.</p><div class="footer-bottom"><span>© <span id="current-year">2026</span> TAPÉ CRÉER — Label indépendant</span><a href="#accueil">Retour en haut ↑</a><span>Abidjan · Côte d'Ivoire</span></div></footer>
-
-  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
-    <button class="dialog-close" type="button" aria-label="Fermer la présentation">×</button>
-    <p class="dialog-kicker">TAPÉ CRÉER — NOTE DE PRODUCTION</p>
-    <h2 id="dialog-title"></h2>
-    <p class="dialog-description" id="dialog-description"></p>
-    <a class="dialog-contact" href="#contact">Parlons d'une idée semblable <span aria-hidden="true">↗</span></a>
-    <button class="dialog-collab" id="dialog-collab" type="button" hidden>Demander une collaboration <span aria-hidden="true">↗</span></button>
-    <form class="collaboration-form" id="collaboration-form" hidden>
-      <label for="collaboration-message">Votre proposition</label><textarea id="collaboration-message" name="message" rows="4" maxlength="2000" required></textarea>
-      <button class="submit-button" type="submit">Envoyer la demande <span aria-hidden="true">↗</span></button><p class="form-note" id="collaboration-status" role="status" aria-live="polite"></p>
-    </form>
-  </dialog>
-
-  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
-    <button class="dialog-close auth-close" type="button" aria-label="Fermer la connexion">×</button>
-    <p class="dialog-kicker">TAPÉ CRÉER — CONNEXION</p><h2 id="auth-title">La scène est à vous.</h2><p class="auth-intro">Connectez-vous pour enregistrer vos favoris, partager vos créations et proposer des collaborations.</p>
-    <div class="provider-list" aria-label="Connexion avec un réseau social">
-      <button class="provider-button" type="button" data-provider="google"><span aria-hidden="true">G</span> Continuer avec Google</button>
-      <button class="provider-button" type="button" data-provider="apple"><span aria-hidden="true">●</span> Continuer avec Apple</button>
-      <button class="provider-button" type="button" data-provider="facebook"><span aria-hidden="true">f</span> Continuer avec Facebook</button>
-    </div>
-    <div class="auth-divider"><span>OU PAR E-MAIL</span></div>
-    <form class="auth-form" id="auth-form">
-      <label for="auth-name" id="auth-name-label" hidden>Nom affiché</label><input id="auth-name" name="display_name" maxlength="80" autocomplete="name" placeholder="Votre nom" hidden>
-      <label for="auth-username" id="auth-username-label" hidden>Nom d’utilisateur</label><input id="auth-username" name="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="Votre pseudo" hidden>
-      <label for="auth-email">Adresse e-mail</label><input id="auth-email" name="email" type="email" autocomplete="email" required>
-      <label for="auth-password">Mot de passe <span>(8 caractères minimum)</span></label><input id="auth-password" name="password" type="password" minlength="8" autocomplete="current-password" required>
-      <div class="auth-actions"><button class="submit-button" id="auth-submit" type="submit">Se connecter <span aria-hidden="true">↗</span></button><button class="auth-signup" id="auth-mode-toggle" type="button">Créer mon compte</button></div>
-      <p class="form-note" id="auth-status" role="status" aria-live="polite"></p>
-    </form>
-  </dialog>
-
-  <div id="react-root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+  <footer class="site-footer">
+    <a class="footer-brand" href="#accueil" aria-label="Tapé Créer, accueil">
+      <img src="%BASE_URL%assets/logo-tape-creer.svg" alt="Logo Tapé Créer">
+    </a>
+    <p>Studio créatif · Abidjan, Côte d’Ivoire</p>
+    <a href="#accueil" class="back-top">Retour en haut ↑</a>
+  </footer>
 </body>
 </html>
