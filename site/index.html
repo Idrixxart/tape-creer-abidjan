@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr" data-contact-endpoint="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f06b2d">
+  <meta name="description" content="Tapé Créer, agence de communication et de création à Abidjan.">
+  <title>Tapé Créer — Agence de création à Abidjan</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Tapé Créer, accueil">
+      <img class="brand-logo" src="assets/logo-tape-creer.svg" alt="Logo Tapé Créer">
+    </a>
+    <nav class="tabs" aria-label="Navigation principale">
+      <a href="#accueil" aria-current="page">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="header-cta" href="#contact">Parlons projet <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="page-section home" id="accueil" aria-labelledby="home-title">
+      <div class="hero">
+        <canvas class="tag-canvas" id="tag-canvas" tabindex="0" aria-label="Mur interactif. Dessine avec une souris ou un doigt. Au clavier, utilise les flèches puis Entrée ou Espace pour taguer."></canvas>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> Studio créatif · Abidjan, Côte d’Ivoire</p>
+          <h1 id="home-title">Les idées<br>font du <span class="outline-word">bruit</span><span class="period">.</span></h1>
+          <p class="hero-intro">On transforme les idées en identités, images et expériences qui marquent les esprits.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#contact">Lancer un projet <span aria-hidden="true">↗</span></a>
+            <button class="button button-ghost" id="clear-wall" type="button">Effacer le mur <span aria-hidden="true">×</span></button>
+          </div>
+          <p class="wall-hint"><span class="hint-ring" aria-hidden="true">✳</span> À toi de jouer : trace sur le mur.</p>
+        </div>
+        <div class="hero-side" aria-hidden="true">
+          <div class="hero-sticker sticker-one">IDÉES<br>EN MOUVEMENT</div>
+          <div class="hero-sticker sticker-two">ABJ<br>↗</div>
+          <div class="hero-cross">×</div>
+          <div class="hero-scribble">CRÉER<br>≠ COPIER</div>
+        </div>
+        <div class="hero-footer"><span>Communication · Design · Image</span><span>05°20' N — 04°01' O</span></div>
+      </div>
+
+      <section class="gallery-section" aria-labelledby="gallery-title">
+        <div class="section-topline">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> Le terrain de jeu</p>
+          <span class="small-index">01 — EXPLORATIONS</span>
+        </div>
+        <div class="gallery-heading">
+          <h2 id="gallery-title">Mur d’<span>idées</span></h2>
+          <p>Un laboratoire visuel fait de formes, de mots et de couleurs. Des explorations graphiques, pas des projets clients.</p>
+        </div>
+        <div class="gallery-tools">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="gallery-search" type="search" placeholder="Chercher un visuel…" aria-label="Chercher un visuel">
+            <kbd>/</kbd>
+          </label>
+          <div class="filter-list" id="gallery-filters" aria-label="Filtrer par catégorie"></div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>Aucun visuel trouvé. Essaie une autre recherche.</p>
+        <div class="gallery-footer"><span>Une idée prend forme quand on la partage.</span><a href="#contact">On crée la tienne <span aria-hidden="true">↗</span></a></div>
+      </section>
+    </section>
+
+    <section class="page-section services-page" id="services" aria-labelledby="services-title" hidden>
+      <div class="page-heading">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> De l’idée à l’impact</p>
+        <h1 id="services-title">Faire simple.<br><span class="outline-word">Faire fort.</span></h1>
+        <p>De la première esquisse au dernier export, on donne forme aux idées et on les fait circuler.</p>
+        <span class="heading-graffiti" aria-hidden="true">ON Y VA !</span>
+      </div>
+      <div class="service-list">
+        <article class="service-item">
+          <span class="service-num">01</span><div><h2>Identité visuelle</h2><p>Univers de marque, système graphique, typographie et déclinaisons.</p></div><span class="service-mark" aria-hidden="true">✳</span>
+        </article>
+        <article class="service-item">
+          <span class="service-num">02</span><div><h2>Motion design</h2><p>Animation, formats sociaux, habillage et narration en mouvement.</p></div><span class="service-mark" aria-hidden="true">↗</span>
+        </article>
+        <article class="service-item">
+          <span class="service-num">03</span><div><h2>Audiovisuel</h2><p>Conception, tournage et montage pour donner vie à vos histoires.</p></div><span class="service-mark" aria-hidden="true">▶</span>
+        </article>
+        <article class="service-item">
+          <span class="service-num">04</span><div><h2>Communication digitale</h2><p>Contenus, campagnes et prises de parole pensées pour vos publics.</p></div><span class="service-mark" aria-hidden="true">#</span>
+        </article>
+        <article class="service-item">
+          <span class="service-num">05</span><div><h2>Print</h2><p>Affiches, édition et supports imprimés conçus pour être remarqués.</p></div><span class="service-mark" aria-hidden="true">▧</span>
+        </article>
+        <article class="service-item">
+          <span class="service-num">06</span><div><h2>Web</h2><p>Sites vitrines rapides, accessibles et pensés d’abord pour le mobile.</p></div><span class="service-mark" aria-hidden="true">⌘</span>
+        </article>
+      </div>
+      <div class="services-cta"><p>Un brief précis ou juste une intuition ?</p><a class="button button-dark" href="#contact">Parlons-en <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="page-section contact-page" id="contact" aria-labelledby="contact-title" hidden>
+      <div class="contact-intro">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> Le prochain chapitre</p>
+        <h1 id="contact-title">On part<br>de <span class="outline-word">quoi&nbsp;?</span></h1>
+        <p>Raconte-nous ton idée, même si elle n’est pas encore tout à fait claire. On revient vers toi pour la suite.</p>
+        <div class="contact-stamp" aria-hidden="true">À<br>BIENTÔT<br>ABJ ✳</div>
+      </div>
+      <form class="project-form" id="project-form">
+        <div class="field-row">
+          <label class="field"><span>Ton nom <b>*</b></span><input name="name" autocomplete="name" minlength="2" maxlength="80" required></label>
+          <label class="field"><span>Ton e-mail <b>*</b></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span>Téléphone <small>(facultatif)</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+          <label class="field"><span>Service qui t’intéresse <b>*</b></span>
+            <select name="service" required>
+              <option value="">Choisir un service</option>
+              <option>Identité visuelle</option><option>Motion design</option><option>Audiovisuel</option>
+              <option>Communication digitale</option><option>Print</option><option>Web</option><option>Autre idée</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>Ton idée <b>*</b></span><textarea name="message" minlength="10" maxlength="2000" rows="5" placeholder="Le contexte, l’envie, le délai… tout ce qui peut nous aider à imaginer la suite." required></textarea></label>
+        <label class="honeypot" aria-hidden="true">Ne pas remplir<input name="company_website" tabindex="-1" autocomplete="off"></label>
+        <div class="form-end">
+          <p class="form-note">Les champs marqués <b>*</b> sont obligatoires. Tes coordonnées servent uniquement à répondre à cette demande.</p>
+          <button class="button button-dark" type="submit">Envoyer le brief <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#accueil" aria-label="Tapé Créer, accueil">
+      <img src="assets/logo-tape-creer.svg" alt="Logo Tapé Créer">
+    </a>
+    <p>Studio créatif · Abidjan, Côte d’Ivoire</p>
+    <a href="#accueil" class="back-top">Retour en haut ↑</a>
+  </footer>
+</body>
+</html>
