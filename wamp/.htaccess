@@ -1,0 +1,8 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /TAPER-CREER/
+  RewriteRule ^vendor(?:/|$) - [F,NC,L]
+  RewriteRule ^(art|projets|talents|actualites)/?$ $1.html [L]
+</IfModule>

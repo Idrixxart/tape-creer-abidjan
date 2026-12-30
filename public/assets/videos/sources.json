@@ -1,0 +1,98 @@
+{
+  "license": {
+    "name": "Pexels License",
+    "url": "https://www.pexels.com/license/"
+  },
+  "youtubeReferences": [
+    {
+      "url": "https://www.youtube.com/watch?v=e2MggmCNi54",
+      "status": "Lien conservé comme référence ; le contenu n'est pas téléchargé ni intégré."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=5AhBLpZ9xNE",
+      "status": "Lien conservé comme référence ; le contenu n'est pas téléchargé ni intégré."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3l1ItWXu3Hs",
+      "status": "Lien conservé comme référence ; le contenu n'est pas téléchargé ni intégré."
+    }
+  ],
+  "videos": [
+    {
+      "file": "danse-1.mp4",
+      "mobileFile": "danse-1-mobile.mp4",
+      "resolution": "1440x2560",
+      "mobileResolution": "1080x1920",
+      "durationSeconds": 14.3,
+      "source": "https://www.pexels.com/video/man-in-a-black-suit-dancing-7005848/"
+    },
+    {
+      "file": "danse-2.mp4",
+      "mobileFile": "danse-2-mobile.mp4",
+      "resolution": "1440x2560",
+      "mobileResolution": "1080x1920",
+      "durationSeconds": 13.4,
+      "source": "https://www.pexels.com/video/a-man-dancing-with-his-hands-up-6860813/"
+    },
+    {
+      "file": "chant.mp4",
+      "resolution": "2732x1440",
+      "durationSeconds": 12.6,
+      "source": "https://www.pexels.com/video/a-man-singing-into-a-microphone-8043130/"
+    },
+    {
+      "file": "peinture.mp4",
+      "mobileFile": "peinture-mobile.mp4",
+      "resolution": "2560x1440",
+      "mobileResolution": "1920x1080",
+      "durationSeconds": 23.4,
+      "source": "https://www.pexels.com/video/a-boy-painting-on-a-canvas-8157778/"
+    },
+    {
+      "file": "tournage.mp4",
+      "resolution": "2732x1440",
+      "durationSeconds": 19,
+      "source": "https://www.pexels.com/video/a-man-recording-a-movie-with-a-video-camera-7984183/"
+    },
+    {
+      "file": "concert.mp4",
+      "mobileFile": "concert-mobile.mp4",
+      "resolution": "2560x1440",
+      "mobileResolution": "1920x1080",
+      "durationSeconds": 16.2,
+      "source": "https://www.pexels.com/video/a-man-is-playing-a-guitar-at-a-concert-9481013/"
+    }
+  ],
+  "photos": [
+    {
+      "file": "danse.jpg",
+      "width": 1200,
+      "source": "https://www.pexels.com/photo/man-in-black-vest-dancing-8040951/"
+    },
+    {
+      "file": "musique.jpg",
+      "width": 1200,
+      "source": "https://www.pexels.com/photo/a-singer-holding-a-microphone-8043764/"
+    },
+    {
+      "file": "arts-visuels.jpg",
+      "width": 1200,
+      "source": "https://www.pexels.com/photo/portrait-of-an-artist-5928293/"
+    },
+    {
+      "file": "cinema.jpg",
+      "width": 1200,
+      "source": "https://www.pexels.com/photo/professional-cinematographer-filming-with-camera-40680177/"
+    },
+    {
+      "file": "cultures-urbaines.jpg",
+      "width": 1200,
+      "source": "https://www.pexels.com/photo/a-man-spray-painting-on-the-wall-13640780/"
+    },
+    {
+      "file": "concert.jpg",
+      "width": 1200,
+      "source": "https://www.pexels.com/photo/man-wearing-hoodie-while-performing-in-front-of-audience-3656773/"
+    }
+  ]
+}
