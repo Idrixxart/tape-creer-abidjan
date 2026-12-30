@@ -93,3 +93,33 @@ Le workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) insta
 ## Contact et réseaux
 
 L'adresse de contact est provisoire et centralisée dans [`src/constants.ts`](./src/constants.ts). Les liens Instagram, YouTube et TikTok seront ajoutés lorsque les comptes officiels seront connus.
+# TAPÉ CRÉER
+
+Site vitrine, catalogue créatif et outil d’estimation pour l’agence TAPÉ CRÉER.
+
+## Lancement
+
+```bash
+npm install
+npm run dev
+```
+
+Le site est disponible sur l’adresse affichée par Vite.
+
+## Production
+
+```bash
+npm run build
+npm run preview
+```
+
+Les fichiers prêts à être déployés sont générés dans `dist/`.
+
+## Configuration optionnelle Supabase
+
+Copiez `.env.example` vers `.env` puis renseignez :
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+
+Les connexions et inscriptions utilisent Supabase lorsque ces variables sont configurées.

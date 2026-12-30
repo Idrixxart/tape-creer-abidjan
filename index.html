@@ -9,6 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="%BASE_URL%assets/styles.css">
   <script src="%BASE_URL%assets/app.js" defer></script>
+  <script type="module" src="/src/estimate.ts"></script>
 </head>
 <body>
   <header class="site-header">
@@ -30,10 +31,14 @@
     <section class="page-section home" id="accueil" aria-labelledby="home-title">
       <div class="hero">
         <canvas class="tag-canvas" id="tag-canvas" tabindex="0" aria-label="Mur interactif. Dessine avec une souris ou un doigt. Au clavier, utilise les flèches puis Entrée ou Espace pour taguer."></canvas>
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="%BASE_URL%assets/images/danse.jpg" aria-hidden="true">
+          <source src="%BASE_URL%assets/videos/danse-1.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-shade" aria-hidden="true"></div>
         <div class="hero-content">
-          <p class="eyebrow">Studio créatif · Abidjan, Côte d’Ivoire</p>
+          <p class="eyebrow">Agence créative · Abidjan, Côte d’Ivoire</p>
           <h1 id="home-title">Les idées<br>font du <span class="outline-word">bruit</span><span class="period">.</span></h1>
-          <p class="hero-intro">On transforme les idées en identités, images et expériences qui marquent les esprits.</p>
+          <p class="hero-intro">TAPÉ CRÉER accompagne les labels, artistes, marques et entrepreneurs dans leur identité, leur communication, leur développement et leur visibilité.</p>
           <div class="hero-actions">
             <a class="button button-dark" href="#contact">Lancer un projet <span aria-hidden="true">↗</span></a>
             <button class="button button-ghost" id="clear-wall" type="button">Effacer le mur <span aria-hidden="true">×</span></button>
@@ -84,30 +89,23 @@
     <section class="page-section services-page" id="services" aria-labelledby="services-title" hidden>
       <div class="page-heading">
         <p class="eyebrow">De l’idée à l’impact</p>
-        <h1 id="services-title">Faire simple.<br><span class="outline-word">Faire fort.</span></h1>
-        <p>De la première esquisse au dernier export, on donne forme aux idées et on les fait circuler.</p>
+        <h1 id="services-title">Nos univers.<br><span class="outline-word">Vos ambitions.</span></h1>
+        <p>Une offre complète pour construire une identité forte, produire des contenus mémorables et développer la visibilité de vos projets.</p>
       </div>
-      <div class="service-list">
-        <article class="service-item">
-          <span class="service-num">01</span><div><h2>Identité visuelle</h2><p>Univers de marque, système graphique, typographie et déclinaisons.</p></div>
-        </article>
-        <article class="service-item">
-          <span class="service-num">02</span><div><h2>Motion design</h2><p>Animation, formats sociaux, habillage et narration en mouvement.</p></div>
-        </article>
-        <article class="service-item">
-          <span class="service-num">03</span><div><h2>Audiovisuel</h2><p>Conception, tournage et montage pour donner vie à vos histoires.</p></div>
-        </article>
-        <article class="service-item">
-          <span class="service-num">04</span><div><h2>Communication digitale</h2><p>Contenus, campagnes et prises de parole pensées pour vos publics.</p></div>
-        </article>
-        <article class="service-item">
-          <span class="service-num">05</span><div><h2>Print</h2><p>Affiches, édition et supports imprimés conçus pour être remarqués.</p></div>
-        </article>
-        <article class="service-item">
-          <span class="service-num">06</span><div><h2>Web</h2><p>Sites vitrines rapides, accessibles et pensés d’abord pour le mobile.</p></div>
-        </article>
-      </div>
-      <div class="services-cta"><p>Un brief précis ou juste une intuition ?</p><a class="button button-dark" href="#contact">Parlons-en <span aria-hidden="true">↗</span></a></div>
+      <div class="service-catalog" id="service-catalog"></div>
+      <section class="elaboration" aria-labelledby="elaboration-title">
+        <div>
+          <p class="eyebrow">Formule ÉLABORATION</p>
+          <h2 id="elaboration-title">Une collaboration durable,<br>pas une commande ponctuelle.</h2>
+          <p>Suivez votre identité, votre communication digitale, vos contenus, vos réseaux sociaux et votre stratégie avec une équipe dédiée aux marques, entreprises, entrepreneurs et labels.</p>
+        </div>
+        <div class="elaboration-price">
+          <span class="old-price">80 000 FCFA / 122 € et plus</span>
+          <strong>35 000 FCFA / 53 € et plus</strong>
+          <small>Offre promotionnelle · tarif selon les besoins, la durée et l’accompagnement</small>
+          <button class="button button-dark elaboration-estimate" type="button" data-service-id="elaboration">Générer une facture</button>
+        </div>
+      </section>
     </section>
 
     <section class="page-section contact-page" id="contact" aria-labelledby="contact-title" hidden>
@@ -145,9 +143,17 @@
   <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-title">
     <button class="login-close" id="close-login" type="button" aria-label="Fermer">×</button>
     <p class="eyebrow">Espace membre</p>
+    <div class="auth-tabs" role="tablist" aria-label="Accès au compte">
+      <button type="button" class="auth-tab is-active" data-auth-mode="login" role="tab" aria-selected="true">Se connecter</button>
+      <button type="button" class="auth-tab" data-auth-mode="signup" role="tab" aria-selected="false">Créer un compte</button>
+    </div>
     <h2 id="login-title">Se connecter</h2>
-    <p>Accédez à votre espace Tapé Créer pour retrouver vos projets et favoris.</p>
-    <form id="login-form">
+    <p id="auth-description">Accédez à votre espace Tapé Créer pour retrouver vos projets et favoris.</p>
+    <form id="login-form" novalidate>
+      <label class="field signup-only" hidden>
+        <span>Nom complet</span>
+        <input name="name" autocomplete="name" minlength="2">
+      </label>
       <label class="field">
         <span>Adresse e-mail</span>
         <input name="email" type="email" autocomplete="email" required>
@@ -159,6 +165,27 @@
       <button class="button button-dark login-submit" type="submit">Connexion <span aria-hidden="true">↗</span></button>
       <p class="login-status" id="login-status" role="status" aria-live="polite"></p>
     </form>
+  </dialog>
+
+  <dialog class="estimate-dialog" id="estimate-dialog" aria-labelledby="estimate-title">
+    <button class="estimate-close" id="close-estimate" type="button" aria-label="Fermer">×</button>
+    <div class="estimate-layout">
+      <aside class="estimate-preview">
+        <img id="estimate-image" src="%BASE_URL%assets/images/arts-visuels.jpg" alt="">
+      </aside>
+      <div class="estimate-content">
+        <p class="eyebrow">Estimation professionnelle</p>
+        <h2 id="estimate-title"></h2>
+        <p id="estimate-description"></p>
+        <div class="estimate-price">
+          <span>À partir de</span>
+          <strong id="estimate-fcfa"></strong>
+          <small id="estimate-eur"></small>
+        </div>
+        <div class="estimate-work"><h3>Travaux compris</h3><ul id="estimate-work-list"></ul></div>
+        <button class="button button-dark" id="download-estimate" type="button">Télécharger la facture PDF</button>
+      </div>
+    </div>
   </dialog>
 
   <footer class="site-footer">

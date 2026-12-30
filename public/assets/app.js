@@ -51,10 +51,6 @@ closeLogin?.addEventListener("click", () => loginDialog?.close());
 loginDialog?.addEventListener("click", (event) => {
   if (event.target === loginDialog) loginDialog.close();
 });
-loginForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  loginStatus.textContent = "L’espace membre sera disponible dès l’ouverture du compte.";
-});
 
 const canvas = document.getElementById("tag-canvas");
 const context = canvas.getContext("2d");
