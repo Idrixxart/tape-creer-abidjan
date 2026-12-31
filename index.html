@@ -16,15 +16,18 @@
     <a class="brand" href="#accueil" aria-label="Tapé Créer, accueil">
       <img class="brand-logo" src="%BASE_URL%assets/logo-tape-creer.svg" alt="Logo Tapé Créer">
     </a>
-    <nav class="tabs" aria-label="Navigation principale">
-      <a href="#accueil" aria-current="page">Accueil</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
+    <nav class="tabs" id="primary-tabs" aria-label="Navigation principale">
+      <a href="#accueil" aria-current="page">ACCUEIL</a>
+      <a href="#services">SERVICES</a>
+      <a href="#boutique">BOUTIQUE</a>
+      <a href="#labels">LABELS</a>
+      <a href="#contact">CONTACT</a>
     </nav>
     <div class="header-actions">
       <button class="header-login" id="open-login" type="button" aria-haspopup="dialog">Se connecter <span aria-hidden="true">↗</span></button>
       <a class="header-cta" href="#contact">Parlons projet <span aria-hidden="true">↗</span></a>
     </div>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-tabs">MENU</button>
   </header>
 
   <main>
@@ -46,6 +49,15 @@
           <p class="wall-hint">À toi de jouer : trace sur le mur.</p>
         </div>
         <div class="hero-footer"><span>Communication · Design · Image</span><span>05°20' N — 04°01' O</span></div>
+      </div>
+
+      <div class="week-ticket" aria-label="Billetterie de la semaine">
+        <div class="week-ticket-track">
+          <span>Cette semaine · Création / Culture / Signalétique / Image</span>
+          <span>Cabine créative · Production visuelle · Rencontres</span>
+          <span>Cette semaine · Création / Culture / Signalétique / Image</span>
+          <span>Cabine créative · Production visuelle · Rencontres</span>
+        </div>
       </div>
 
       <section class="cover-gallery" aria-label="Aperçus de créations">
@@ -84,6 +96,15 @@
         <p class="empty-state" id="empty-state" hidden>Aucun visuel trouvé. Essaie une autre recherche.</p>
         <div class="gallery-footer"><span>Une idée prend forme quand on la partage.</span><a href="#contact">On crée la tienne <span aria-hidden="true">↗</span></a></div>
       </section>
+
+      <section class="b2b-module" aria-labelledby="b2b-title">
+        <div>
+          <p class="eyebrow">Collaboration B2B</p>
+          <h2 id="b2b-title">Construire une image.<br><span>Déployer une présence.</span></h2>
+        </div>
+        <p>TAPÉ CRÉER accompagne les labels, artistes, marques et entrepreneurs dans leur identité, leur communication, leur développement, leur visibilité et leur production culturelle.</p>
+        <a class="button button-dark" href="#services">Découvrir nos univers <span aria-hidden="true">↗</span></a>
+      </section>
     </section>
 
     <section class="page-section services-page" id="services" aria-labelledby="services-title" hidden>
@@ -108,6 +129,34 @@
       </section>
     </section>
 
+    <section class="page-section boutique-page" id="boutique" aria-labelledby="boutique-title" hidden>
+      <div class="boutique-manifest">
+        <p class="eyebrow">Boutique TAPÉ CRÉER</p>
+        <h1 id="boutique-title">L’objet devient<br><span class="outline-word">langage.</span></h1>
+        <p>Notre vision vestimentaire prend forme : pièces éditées, symboles de maison, collections limitées et supports culturels conçus comme des objets de présence.</p>
+        <strong class="boutique-status">BIENTÔT DISPONIBLE</strong>
+        <div class="boutique-preview" aria-label="Aperçu des futurs drops">
+          <div><span>DROP 01</span><b>FORME</b></div>
+          <div><span>DROP 02</span><b>GESTE</b></div>
+          <div><span>DROP 03</span><b>MATIÈRE</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section labels-page" id="labels" aria-labelledby="labels-title" hidden>
+      <div class="labels-heading">
+        <p class="eyebrow">Pôle Labels & Talents</p>
+        <h1 id="labels-title">Faire grandir<br><span class="outline-word">les voix.</span></h1>
+        <p>Nous accompagnons l’identité, le développement, la communication et la coproduction d’artistes, musiciens, rappeurs, créatifs et structures culturelles.</p>
+      </div>
+      <div class="labels-grid">
+        <article><span>01</span><h2>Identité artistique</h2><p>Positionnement, univers visuel et langage cohérent.</p></article>
+        <article><span>02</span><h2>Développement</h2><p>Stratégie, planification, partenariats et visibilité.</p></article>
+        <article><span>03</span><h2>Coproduction</h2><p>Concepts, contenus, dispositifs et productions culturelles.</p></article>
+      </div>
+      <a class="button button-dark labels-submit" href="#contact">Soumettre mon projet <span aria-hidden="true">↗</span></a>
+    </section>
+
     <section class="page-section contact-page" id="contact" aria-labelledby="contact-title" hidden>
       <div class="contact-intro">
         <p class="eyebrow">Le prochain chapitre</p>
@@ -116,20 +165,23 @@
       </div>
       <form class="project-form" id="project-form">
         <div class="field-row">
-          <label class="field"><span>Ton nom <b>*</b></span><input name="name" autocomplete="name" minlength="2" maxlength="80" required></label>
-          <label class="field"><span>Ton e-mail <b>*</b></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label class="field"><span>Nom et prénom <b>*</b></span><input name="name" autocomplete="name" minlength="2" maxlength="80" required></label>
+          <label class="field"><span>Adresse e-mail <b>*</b></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
         </div>
         <div class="field-row">
-          <label class="field"><span>Téléphone <small>(facultatif)</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
-          <label class="field"><span>Service qui t’intéresse <b>*</b></span>
-            <select name="service" required>
-              <option value="">Choisir un service</option>
-              <option>Identité visuelle</option><option>Motion design</option><option>Audiovisuel</option>
-              <option>Communication digitale</option><option>Print</option><option>Web</option><option>Autre idée</option>
+          <label class="field"><span>Téléphone <b>*</b></span><input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+          <label class="field"><span>Type de profil <b>*</b></span>
+            <select name="profile" required>
+              <option value="">Choisir un profil</option>
+              <option>Entreprise</option>
+              <option>Artiste</option>
+              <option>Organisateur d’événements</option>
+              <option>Autre</option>
             </select>
           </label>
         </div>
-        <label class="field"><span>Ton idée <b>*</b></span><textarea name="message" minlength="10" maxlength="2000" rows="5" placeholder="Le contexte, l’envie, le délai… tout ce qui peut nous aider à imaginer la suite." required></textarea></label>
+        <label class="field"><span>Objet de la demande <b>*</b></span><input name="subject" maxlength="140" required></label>
+        <label class="field"><span>Description du projet <b>*</b></span><textarea name="message" minlength="10" maxlength="2000" rows="5" placeholder="Présentez votre besoin, vos objectifs, vos délais et les livrables attendus." required></textarea></label>
         <label class="honeypot" aria-hidden="true">Ne pas remplir<input name="company_website" tabindex="-1" autocomplete="off"></label>
         <div class="form-end">
           <p class="form-note">Les champs marqués <b>*</b> sont obligatoires. Tes coordonnées servent uniquement à répondre à cette demande.</p>
@@ -192,7 +244,14 @@
     <a class="footer-brand" href="#accueil" aria-label="Tapé Créer, accueil">
       <img src="%BASE_URL%assets/logo-tape-creer.svg" alt="Logo Tapé Créer">
     </a>
-    <p>Studio créatif · Abidjan, Côte d’Ivoire</p>
+    <nav class="footer-nav" aria-label="Navigation de pied de page">
+      <a href="#accueil">ACCUEIL</a>
+      <a href="#services">SERVICES</a>
+      <a href="#boutique">BOUTIQUE</a>
+      <a href="#labels">LABELS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <p>Maison de création · Abidjan, Côte d’Ivoire · 05°20′ N — 04°01′ O</p>
     <a href="#accueil" class="back-top">Retour en haut ↑</a>
   </footer>
 </body>

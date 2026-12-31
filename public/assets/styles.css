@@ -541,6 +541,193 @@ h1, h2, p { margin-top: 0; }
   .cover-gallery figure { height: 220px; }
 }
 
+/* Editorial architecture for the five-page TAPÉ CRÉER system */
+.mobile-menu-toggle { display: none; }
+.brand-logo { width: 128px; height: 128px; }
+.site-header { min-height: 132px; }
+.tabs { gap: 2px; }
+.tabs a {
+  min-width: 78px;
+  padding: 11px 12px;
+  text-align: center;
+  font-family: var(--body);
+  font-size: 12px;
+  letter-spacing: .055em;
+}
+.tabs a[aria-current="page"] {
+  border-bottom: 3px solid var(--orange);
+  background: transparent;
+  color: var(--gray-950);
+  box-shadow: none;
+}
+.tabs a:hover { border-color: transparent; border-bottom: 3px solid var(--orange); background: transparent; color: var(--gray-950); }
+.header-actions { gap: 8px; }
+.header-login { min-height: 44px; }
+.header-cta { min-height: 44px; display: inline-flex; align-items: center; }
+
+.week-ticket {
+  position: relative;
+  z-index: 4;
+  overflow: hidden;
+  border-top: 1px solid var(--gray-950);
+  border-bottom: 1px solid var(--gray-950);
+  background: var(--gray-950);
+  color: var(--white);
+}
+.week-ticket-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 42px;
+  padding: 13px 0;
+  animation: ticket-run 28s linear infinite;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.week-ticket-track span { white-space: nowrap; }
+@keyframes ticket-run { to { transform: translateX(-50%); } }
+
+.b2b-module {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr auto;
+  gap: 42px;
+  align-items: end;
+  padding: 70px clamp(20px, 7vw, 100px);
+  border-bottom: 1px solid var(--line);
+  background: var(--gray-950);
+  color: var(--white);
+}
+.b2b-module h2 { margin: 10px 0 0; font-family: var(--display); font-size: clamp(45px, 7vw, 86px); letter-spacing: -.09em; line-height: .88; text-transform: uppercase; }
+.b2b-module h2 span { color: var(--orange); }
+.b2b-module > p { max-width: 430px; margin: 0; color: #deded9; font-size: 15px; line-height: 1.7; }
+.b2b-module .button-dark { border-color: var(--orange); background: var(--orange); color: var(--gray-950); }
+
+.catalog-section { border-top: 1px solid var(--line); }
+.catalog-section + .catalog-section { margin-top: 12px; }
+.catalog-section > summary { list-style: none; cursor: pointer; }
+.catalog-section > summary::-webkit-details-marker { display: none; }
+.catalog-heading { min-height: 130px; align-items: center; }
+.catalog-heading p span { float: right; margin-left: 18px; color: var(--orange); font-size: 20px; }
+.catalog-section[open] .catalog-heading p span { transform: rotate(45deg); }
+.catalog-grid { padding-bottom: 48px; }
+.catalog-card { background: var(--white); }
+.catalog-media { height: 240px; }
+
+.realizations { margin-top: 72px; }
+.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.case-grid article { padding: 24px; border: 1px solid var(--line); background: var(--gray-200); }
+.case-grid article > span { color: var(--orange); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.case-grid h3 { margin: 16px 0 24px; font-family: var(--display); font-size: clamp(26px,3vw,38px); letter-spacing: -.06em; }
+.case-grid dl { display: grid; gap: 12px; margin: 0; }
+.case-grid dl div { padding-top: 12px; border-top: 1px solid var(--line); }
+.case-grid dt { font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.case-grid dd { margin: 5px 0 0; color: var(--gray-650); font-size: 13px; line-height: 1.55; }
+
+.boutique-page,
+.labels-page {
+  min-height: calc(100vh - 132px);
+  padding: clamp(72px, 9vw, 120px) clamp(20px, 10vw, 145px);
+  background: var(--gray-100);
+}
+.boutique-manifest { position: relative; max-width: 1100px; }
+.boutique-manifest h1,
+.labels-heading h1 { margin: 18px 0 24px; font-family: var(--display); font-size: clamp(68px, 10vw, 132px); letter-spacing: -.105em; line-height: .82; text-transform: uppercase; }
+.boutique-manifest > p,
+.labels-heading > p { max-width: 600px; font-size: 16px; line-height: 1.7; }
+.boutique-status { display: inline-block; margin: 12px 0 28px; padding: 10px 12px; background: var(--orange); color: var(--gray-950); font-size: 12px; letter-spacing: .08em; }
+.boutique-preview { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.boutique-preview div { display: flex; height: 280px; flex-direction: column; justify-content: space-between; padding: 18px; border: 1px solid var(--gray-950); background: var(--gray-200); }
+.boutique-preview div:nth-child(2) { background: var(--orange); }
+.boutique-preview span { font-size: 11px; font-weight: 800; }
+.boutique-preview b { font-family: var(--display); font-size: clamp(38px,5vw,70px); letter-spacing: -.08em; }
+
+.labels-heading { max-width: 760px; }
+.labels-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 46px 0 28px; }
+.labels-grid article { min-height: 210px; padding: 22px; border: 1px solid var(--line); background: var(--white); }
+.labels-grid article span { color: var(--orange); font-size: 11px; font-weight: 800; }
+.labels-grid h2 { margin: 68px 0 8px; font-family: var(--display); font-size: 28px; letter-spacing: -.05em; }
+.labels-grid p { margin: 0; color: var(--gray-650); font-size: 13px; line-height: 1.6; }
+.labels-submit { margin-top: 8px; }
+
+.footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.footer-nav a { font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+.footer-nav a:hover { color: var(--orange); }
+.site-footer { display: grid; grid-template-columns: auto 1fr auto; }
+.footer-brand img { width: 92px; height: 92px; object-fit: contain; }
+.site-footer > p { justify-self: end; }
+
+@media (max-width: 980px) {
+  .brand-logo { width: 104px; height: 104px; }
+  .site-header { min-height: 112px; }
+  .header-cta { display: none; }
+  .tabs a { min-width: 70px; padding-inline: 8px; }
+  .b2b-module { grid-template-columns: 1fr 1fr; }
+  .b2b-module .button { grid-column: 1 / -1; justify-self: start; }
+  .case-grid { grid-template-columns: 1fr 1fr; }
+  .boutique-preview { height: auto; }
+  .labels-grid { grid-template-columns: 1fr 1fr; }
+  .site-footer { grid-template-columns: auto 1fr; }
+  .footer-nav { justify-self: end; }
+  .site-footer > p { grid-column: 1 / -1; justify-self: start; }
+}
+
+@media (max-width: 620px) {
+  .brand-logo { width: 84px; height: 84px; }
+  .site-header { min-height: 104px; }
+  .header-actions { display: none; }
+  .mobile-menu-toggle {
+    display: block;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--gray-950);
+    background: transparent;
+    color: var(--gray-950);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .tabs {
+    position: fixed;
+    z-index: 19;
+    top: 104px;
+    right: 0;
+    left: 0;
+    display: none;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 10px 18px 18px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--gray-950);
+    background: rgba(250,249,245,.96);
+    box-shadow: 0 18px 38px rgba(35,37,38,.12);
+  }
+  .tabs.is-open { display: grid; }
+  .tabs a { min-width: 0; padding: 15px 4px; border-bottom: 1px solid var(--line); font-size: 12px; letter-spacing: .08em; }
+  .header-login { min-height: 38px; }
+  .week-ticket-track { padding-block: 11px; }
+  .b2b-module { grid-template-columns: 1fr; gap: 24px; padding: 52px 20px; }
+  .b2b-module h2 { font-size: 48px; }
+  .case-grid { grid-template-columns: 1fr; }
+  .boutique-page,
+  .labels-page { min-height: calc(100vh - 104px); padding: 58px 19px 110px; }
+  .boutique-preview { grid-template-columns: 1fr; }
+  .boutique-preview div { height: 190px; }
+  .labels-grid { grid-template-columns: 1fr; }
+  .footer-nav { grid-column: 1 / -1; justify-self: start; }
+  .site-footer { padding-bottom: 92px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .week-ticket-track,
+  .site-header::before,
+  .cover-gallery img,
+  .catalog-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Creative catalog, estimates and cultural detailing */
 .services-page { background: var(--gray-100); }
 .service-catalog { display: grid; gap: 72px; }

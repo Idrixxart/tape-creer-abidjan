@@ -45,25 +45,19 @@ if (!empty($payload['website'])) {
 
 $name = trim((string) ($payload['name'] ?? ''));
 $email = trim((string) ($payload['email'] ?? ''));
+$phone = trim((string) ($payload['phone'] ?? ''));
+$profile = trim((string) ($payload['profile'] ?? ''));
 $subject = trim((string) ($payload['subject'] ?? ''));
 $message = trim((string) ($payload['message'] ?? ''));
-$startedAt = filter_var($payload['started_at'] ?? null, FILTER_VALIDATE_INT);
-$nowMilliseconds = (int) floor(microtime(true) * 1000);
-$allowedSubjects = [
-    'Proposer un projet artistique',
-    'Imaginer une collaboration',
-    'Parler d’une production',
-    "Parler d'une production",
-    'Autre idée'
-];
+$allowedProfiles = ['Entreprise', 'Artiste', 'Organisateur d’événements', 'Autre'];
 
 if (
     $name === '' || mb_strlen($name) > 160 ||
     !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254 ||
-    !in_array($subject, $allowedSubjects, true) ||
-    $message === '' || mb_strlen($message) > 10000 ||
-    $startedAt === false || $startedAt > $nowMilliseconds - 3000 ||
-    $startedAt < $nowMilliseconds - 86400000
+    !preg_match('/^[+0-9().\s-]{6,30}$/D', $phone) ||
+    !in_array($profile, $allowedProfiles, true) ||
+    mb_strlen($subject) < 2 || mb_strlen($subject) > 140 ||
+    $message === '' || mb_strlen($message) > 10000
 ) {
     respond(422, 'Vérifiez votre nom, votre adresse e-mail, le sujet et votre message, puis réessayez.');
 }
@@ -181,7 +175,7 @@ try {
     $mailer->addAddress($recipient);
     $mailer->addReplyTo($email, $name);
     $mailer->Subject = '[TAPÉ CRÉER] ' . $subject;
-    $mailer->Body = "Nom : {$name}\nE-mail : {$email}\n\n{$message}";
+    $mailer->Body = "Nom : {$name}\nE-mail : {$email}\nTéléphone : {$phone}\nProfil : {$profile}\nObjet : {$subject}\n\n{$message}";
     $mailer->AltBody = $mailer->Body;
     $mailer->send();
 } catch (MailException $exception) {

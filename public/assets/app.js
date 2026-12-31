@@ -1,6 +1,6 @@
 "use strict";
 
-const pageIds = ["accueil", "services", "contact"];
+const pageIds = ["accueil", "services", "boutique", "labels", "contact"];
 const navLinks = [...document.querySelectorAll(".tabs a")];
 const pages = pageIds.map((id) => document.getElementById(id));
 
@@ -17,6 +17,22 @@ function routeToPage() {
 
 window.addEventListener("hashchange", routeToPage);
 routeToPage();
+
+const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+const primaryTabs = document.getElementById("primary-tabs");
+mobileMenuToggle?.addEventListener("click", () => {
+  const opening = mobileMenuToggle.getAttribute("aria-expanded") !== "true";
+  mobileMenuToggle.setAttribute("aria-expanded", String(opening));
+  mobileMenuToggle.textContent = opening ? "FERMER" : "MENU";
+  primaryTabs?.classList.toggle("is-open", opening);
+});
+primaryTabs?.addEventListener("click", (event) => {
+  if (event.target instanceof Element && event.target.closest("a")) {
+    mobileMenuToggle?.setAttribute("aria-expanded", "false");
+    mobileMenuToggle && (mobileMenuToggle.textContent = "MENU");
+    primaryTabs.classList.remove("is-open");
+  }
+});
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealObserver = !prefersReducedMotion && "IntersectionObserver" in window
@@ -337,7 +353,9 @@ projectForm.addEventListener("submit", async (event) => {
     name: data.get("name"),
     email: data.get("email"),
     phone: data.get("phone"),
-    service: data.get("service"),
+    profile: data.get("profile"),
+    subject: data.get("subject"),
+    service: data.get("profile"),
     message: data.get("message"),
     company_website: data.get("company_website")
   };

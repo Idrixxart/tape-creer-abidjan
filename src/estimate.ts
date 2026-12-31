@@ -6,7 +6,7 @@ const FCFA_PER_EUR = 655.957;
 type Service = {
   id: string;
   name: string;
-  category: 'Création visuelle' | 'Vidéo et Motion Design' | 'Création audio';
+  category: 'Création visuelle' | 'Vidéo et Motion Design' | 'Création audio' | 'Mode et création vestimentaire' | 'Billetterie';
   description: string;
   fcfa: number;
   image: string;
@@ -38,6 +38,9 @@ const services: Service[] = [
   { id:'premix', name:'Pré-mixage', category:'Création audio', description:'Préparation technique des pistes avant le mixage final.', fcfa:0, image:image('musique.jpg'), work:['Nettoyage','Organisation','Gain staging','Préparation','Export stems'] },
   { id:'sound', name:'Création sonore', category:'Création audio', description:'Univers sonore sur mesure pour une marque, une vidéo ou une expérience.', fcfa:0, image:image('musique.jpg'), work:['Recherche musicale','Composition','Adaptation','Mix léger','Export'] },
   { id:'beat', name:'Création de beat', category:'Création audio', description:'Production rythmique originale adaptée à votre univers.', fcfa:0, image:image('musique.jpg'), work:['Direction musicale','Composition','Arrangement','Pré-mixage','Version finale'], available:false },
+  { id:'fashion', name:'Identité vestimentaire', category:'Mode et création vestimentaire', description:'Construction d’un univers mode cohérent, contemporain et reconnaissable.', fcfa:0, image:image('cultures-urbaines.jpg'), work:['Direction artistique','Recherche matière','Signature graphique','Déclinaisons','Préparation éditoriale'] },
+  { id:'collection', name:'Conception de collection', category:'Mode et création vestimentaire', description:'Structuration artistique d’une collection et de ses supports de présentation.', fcfa:0, image:image('cultures-urbaines.jpg'), work:['Concept collection','Moodboard','Sélection visuelle','Planche de collection','Déroulé de lancement'] },
+  { id:'event-ticketing', name:'Billetterie & événements', category:'Billetterie', description:'Conception visuelle et organisation éditoriale des informations liées à vos événements.', fcfa:0, image:image('concert.jpg'), work:['Architecture de l’annonce','Visuels événementiels','Calendrier éditorial','Dispositif d’information','Coordination des formats'] },
   { id:'elaboration', name:'ÉLABORATION', category:'Création visuelle', description:'Accompagnement créatif et stratégique récurrent pour accompagner la croissance de votre marque ou label.', fcfa:35000, image:image('arts-visuels.jpg'), work:['Suivi de l’identité','Gestion de la communication digitale','Création régulière de contenus','Visuels publicitaires','Conseils stratégiques','Accompagnement des réseaux sociaux','Développement des labels'] }
 ];
 
@@ -63,18 +66,20 @@ function mediaFor(service: Service) {
 function renderCatalog() {
   const root = document.getElementById('service-catalog');
   if (!root) return;
-  const categories: Service['category'][] = ['Création visuelle', 'Vidéo et Motion Design', 'Création audio'];
+  const categories: Service['category'][] = ['Création visuelle', 'Vidéo et Motion Design', 'Création audio', 'Mode et création vestimentaire', 'Billetterie'];
   const descriptions: Record<Service['category'], string> = {
     'Création visuelle': 'Identités, supports print, contenus digitaux et compositions pour rendre votre image reconnaissable.',
     'Vidéo et Motion Design': 'Montage, animation, effets visuels et formats publicitaires pensés pour retenir l’attention.',
-    'Création audio': 'Accompagnement sonore pour donner une présence unique à vos productions.'
+    'Création audio': 'Accompagnement sonore pour donner une présence unique à vos productions.',
+    'Mode et création vestimentaire': 'Direction artistique, univers vestimentaire, collections et lancement éditorial.',
+    'Billetterie': 'Dispositifs visuels, contenus et organisation éditoriale autour des événements.'
   };
   root.innerHTML = categories.map((category, index) => `
-    <section class="catalog-section" aria-labelledby="catalog-${index}">
-      <header class="catalog-heading">
+    <details class="catalog-section" ${index === 0 ? 'open' : ''}>
+      <summary class="catalog-heading">
         <h2 id="catalog-${index}">${category}</h2>
-        <p>${descriptions[category]}</p>
-      </header>
+        <p>${descriptions[category]} <span aria-hidden="true">＋</span></p>
+      </summary>
       <div class="catalog-grid">
         ${services.filter((item) => item.category === category && item.id !== 'elaboration').map((item) => `
           <article class="catalog-card ${item.available === false ? 'is-unavailable' : ''}">
@@ -88,8 +93,20 @@ function renderCatalog() {
           </article>
         `).join('')}
       </div>
+    </details>
+  `).join('') + `
+    <section class="realizations" aria-labelledby="realizations-title">
+      <header class="catalog-heading">
+        <h2 id="realizations-title">RÉALISATIONS</h2>
+        <p>Études de cas fictives pour illustrer notre méthode.</p>
+      </header>
+      <div class="case-grid">
+        <article><span>Démonstration créative</span><h3>Identité culturelle</h3><dl><div><dt>Le besoin</dt><dd>Créer une marque lisible et mémorable.</dd></div><div><dt>La réponse</dt><dd>Une identité contrastée, modulaire et culturelle.</dd></div><div><dt>Le résultat</dt><dd>Une présence cohérente sur tous les supports.</dd></div></dl></article>
+        <article><span>Démonstration créative</span><h3>Campagne audiovisuelle</h3><dl><div><dt>Le besoin</dt><dd>Présenter une offre en quelques secondes.</dd></div><div><dt>La réponse</dt><dd>Un rythme éditorial, des plans et une animation précise.</dd></div><div><dt>Le résultat</dt><dd>Un contenu adapté aux formats numériques.</dd></div></dl></article>
+        <article><span>Démonstration créative</span><h3>Dispositif événementiel</h3><dl><div><dt>Le besoin</dt><dd>Structurer l’information d’une programmation.</dd></div><div><dt>La réponse</dt><dd>Une affiche, une grille et des visuels cohérents.</dd></div><div><dt>Le résultat</dt><dd>Un parcours visuel clair avant et pendant l’événement.</dd></div></dl></article>
+      </div>
     </section>
-  `).join('');
+  `;
 }
 
 const dialog = document.getElementById('estimate-dialog') as HTMLDialogElement | null;

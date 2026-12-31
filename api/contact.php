@@ -116,6 +116,8 @@ $name = trim(is_string($data['name'] ?? null) ? $data['name'] : '');
 $email = trim(is_string($data['email'] ?? null) ? $data['email'] : '');
 $phone = trim(is_string($data['phone'] ?? null) ? $data['phone'] : '');
 $service = trim(is_string($data['service'] ?? null) ? $data['service'] : '');
+$profile = trim(is_string($data['profile'] ?? null) ? $data['profile'] : '');
+$requestSubject = trim(is_string($data['subject'] ?? null) ? $data['subject'] : '');
 $message = trim(is_string($data['message'] ?? null) ? $data['message'] : '');
 $honeypot = trim(is_string($data['company_website'] ?? null) ? $data['company_website'] : '');
 
@@ -124,23 +126,12 @@ if ($honeypot !== '') {
 }
 if (strlen($name) < 2 || strlen($name) > 240
     || strlen($email) > 254 || filter_var($email, FILTER_VALIDATE_EMAIL) === false
-    || ($phone !== '' && preg_match('/^[+0-9().\s-]{6,30}$/D', $phone) !== 1)
+    || preg_match('/^[+0-9().\s-]{6,30}$/D', $phone) !== 1
+    || strlen($requestSubject) < 2 || strlen($requestSubject) > 140
+    || !in_array($profile, ['Entreprise', 'Artiste', 'Organisateur d’événements', 'Autre'], true)
     || strlen($message) < 10 || strlen($message) > 8000) {
     respond(422, 'Vérifie les champs du formulaire et réessaie.');
 }
-$services = [
-    'Identité visuelle',
-    'Motion design',
-    'Audiovisuel',
-    'Communication digitale',
-    'Print',
-    'Web',
-    'Autre idée',
-];
-if (!in_array($service, $services, true)) {
-    respond(422, 'Choisis un service dans la liste.');
-}
-
 $recipient = env_value('CONTACT_TO');
 $sender = env_value('CONTACT_FROM');
 $salt = env_value('CONTACT_RATE_LIMIT_SALT');
@@ -171,7 +162,8 @@ $body = implode("\n", [
     'Nom : ' . $name,
     'E-mail : ' . $email,
     'Téléphone : ' . ($phone !== '' ? $phone : 'Non renseigné'),
-    'Service : ' . $service,
+    'Profil : ' . $profile,
+    'Objet : ' . $requestSubject,
     '',
     'Projet :',
     $message,
