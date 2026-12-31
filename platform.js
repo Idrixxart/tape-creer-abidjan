@@ -67,8 +67,8 @@ const platform = (() => {
       ? 'Créez votre compte pour partager vos créations et rejoindre la scène TAPÉ CRÉER.'
       : 'Connectez-vous pour enregistrer vos favoris, partager vos créations et proposer des collaborations.';
     query('#auth-submit').innerHTML = signingUp
-      ? 'Créer mon compte <span aria-hidden="true">↗</span>'
-      : 'Se connecter <span aria-hidden="true">↗</span>';
+      ? 'Créer mon compte <span aria-hidden="true">→</span>'
+      : 'Se connecter <span aria-hidden="true">→</span>';
     query('#auth-mode-toggle').textContent = signingUp ? 'J’ai déjà un compte' : 'Créer mon compte';
     query('.auth-dialog .dialog-kicker').textContent = `TAPÉ CRÉER — ${signingUp ? 'INSCRIPTION' : 'CONNEXION'}`;
   }
@@ -221,7 +221,7 @@ const platform = (() => {
     typeLabel.textContent = 'Projet ouvert à la collaboration';
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = 'Contacter l’artiste ↗';
+    button.textContent = 'Contacter l’artiste →';
     button.setAttribute('aria-label', `Proposer une collaboration pour ${entry.title}`);
     button.addEventListener('click', () => showEntry(entry, true));
 

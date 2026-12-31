@@ -57,7 +57,7 @@ export default function ProjectsPage() {
         >
           <div className="page-intro-links">
             <a className="site-button" href="#projets-en-vie">Explorer les projets <span aria-hidden="true">↓</span></a>
-            <a className="site-text-link" href="#collaborer">Proposer une collaboration ↗</a>
+            <a className="site-text-link" href="#collaborer">Proposer une collaboration →</a>
           </div>
         </PageIntro>
 
@@ -108,7 +108,7 @@ export default function ProjectsPage() {
                               <span>{project.discipline} · {readableDate(project.created_at)}</span>
                               <h4><a href={`projet.html?slug=${encodeURIComponent(project.slug)}`}>{project.title}</a></h4>
                               <p>{project.excerpt}</p>
-                              <a className="site-text-link" href={`projet.html?slug=${encodeURIComponent(project.slug)}`}>Entrer dans le projet ↗</a>
+                              <a className="site-text-link" href={`projet.html?slug=${encodeURIComponent(project.slug)}`}>Entrer dans le projet →</a>
                             </div>
                           </EditorialCard>
                         );
@@ -128,8 +128,8 @@ export default function ProjectsPage() {
           <h2>Un projet se construit<br /><em>à plusieurs voix.</em></h2>
           <p>Artistes, collectifs, techniciens, lieux culturels et partenaires : partagez une idée, rejoignez une production en cours ou proposez un terrain commun.</p>
           <div className="collective-actions">
-            <a className="site-button" href="art.html#participer">Proposer une idée de projet ↗</a>
-            <a className="site-text-link" href="talents.html#candidature">Rejoindre le réseau de talents ↗</a>
+            <a className="site-button" href="art.html#participer">Proposer une idée de projet →</a>
+            <a className="site-text-link" href="talents.html#candidature">Rejoindre le réseau de talents →</a>
           </div>
         </section>
 
@@ -142,7 +142,7 @@ export default function ProjectsPage() {
           />
           <div className="production-steps">
             {['Écouter le terrain', 'Rassembler les voix', 'Expérimenter ensemble', 'Produire et documenter', 'Partager avec le public'].map((step, index) => (
-              <article key={step}><span>0{index + 1}</span><h3>{step}</h3><i aria-hidden="true">↗</i></article>
+              <article key={step}><span>0{index + 1}</span><h3>{step}</h3><i aria-hidden="true">→</i></article>
             ))}
           </div>
         </section>

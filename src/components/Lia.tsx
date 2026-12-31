@@ -156,7 +156,7 @@ export default function Lia() {
                 aria-label="Message pour Lia"
               />
             </label>
-            <button type="submit" disabled={loading || !input.trim()} aria-label="Envoyer">↗</button>
+            <button type="submit" disabled={loading || !input.trim()} aria-label="Envoyer">→</button>
           </form>
         </section>
       )}

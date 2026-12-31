@@ -138,7 +138,7 @@ export function ProjectDetailPage() {
                   <label>Nom ou pseudonyme<input name="name" maxLength={100} required /></label>
                   <label>E-mail<input name="email" type="email" maxLength={254} required /></label>
                   <label>Votre idée de collaboration<textarea name="message" rows={5} minLength={10} maxLength={3000} required /></label>
-                  <button className="site-button" type="submit" disabled={busy}>{busy ? 'Envoi…' : 'Proposer ma participation ↗'}</button>
+                  <button className="site-button" type="submit" disabled={busy}>{busy ? 'Envoi…' : 'Proposer ma participation →'}</button>
                   <p className="site-form-status" role="status">{status}</p>
                 </form>
               </section>
@@ -195,9 +195,9 @@ export function ArticleDetailPage() {
             <MediaWall paths={article.media_paths} title={article.title} />
             <div className="article-content page-section">
               {splitLines(article.content).map((paragraph, index) => <p key={`${index}-${paragraph}`}>{paragraph}</p>)}
-              {safeExternalUrl(article.related_url) && <a className="site-text-link" href={safeExternalUrl(article.related_url) ?? undefined} target="_blank" rel="noreferrer">En savoir plus ↗</a>}
+              {safeExternalUrl(article.related_url) && <a className="site-text-link" href={safeExternalUrl(article.related_url) ?? undefined} target="_blank" rel="noreferrer">En savoir plus →</a>}
             </div>
-            <section className="editorial-call page-section"><p className="page-eyebrow">LE JOURNAL CONTINUE</p><h2>Les nouvelles<br /><em>se partagent.</em></h2><a className="site-button" href="actualites.html">Retour aux actualités ↗</a></section>
+            <section className="editorial-call page-section"><p className="page-eyebrow">LE JOURNAL CONTINUE</p><h2>Les nouvelles<br /><em>se partagent.</em></h2><a className="site-button" href="actualites.html">Retour aux actualités →</a></section>
           </>
         ) : <ContentNotice>{message || 'Chargement de l’article…'}</ContentNotice>}
       </article>
@@ -335,8 +335,8 @@ export function TalentDetailPage() {
                   <p className="page-eyebrow">{talent?.discipline || 'ARTISTE TAPÉ CRÉER'}</p>
                   <h1>{displayName}</h1>
                   <p>{biography || 'Artiste et membre de la communauté de création TAPÉ CRÉER.'}</p>
-                  {talent?.portfolio_url && safeExternalUrl(talent.portfolio_url) && <a className="site-text-link" href={safeExternalUrl(talent.portfolio_url) ?? undefined} target="_blank" rel="noreferrer">Portfolio externe ↗</a>}
-                  {talent?.social_links && Object.entries(talent.social_links).map(([name, url]) => safeExternalUrl(url) && <a className="profile-social-link" key={name} href={safeExternalUrl(url) ?? undefined} target="_blank" rel="noreferrer">{name} ↗</a>)}
+                  {talent?.portfolio_url && safeExternalUrl(talent.portfolio_url) && <a className="site-text-link" href={safeExternalUrl(talent.portfolio_url) ?? undefined} target="_blank" rel="noreferrer">Portfolio externe →</a>}
+                  {talent?.social_links && Object.entries(talent.social_links).map(([name, url]) => safeExternalUrl(url) && <a className="profile-social-link" key={name} href={safeExternalUrl(url) ?? undefined} target="_blank" rel="noreferrer">{name} →</a>)}
                 </div>
               </div>
             </header>
@@ -355,7 +355,7 @@ export function TalentDetailPage() {
                   <label>Votre nom<input name="name" maxLength={100} required /></label>
                   <label>Votre e-mail<input name="email" type="email" maxLength={254} required /></label>
                   <label>Votre proposition<textarea name="message" rows={5} minLength={10} maxLength={3000} required /></label>
-                  <button className="site-button" type="submit" disabled={busy}>{busy ? 'Envoi…' : 'Proposer une collaboration ↗'}</button>
+                  <button className="site-button" type="submit" disabled={busy}>{busy ? 'Envoi…' : 'Proposer une collaboration →'}</button>
                   <p className="site-form-status" role="status">{formStatus}</p>
                 </form>
               </section>

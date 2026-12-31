@@ -89,7 +89,7 @@ export default function TalentsPage() {
         >
           <div className="page-intro-links">
             <a className="site-button" href="#communaute">Rencontrer la communauté <span aria-hidden="true">↓</span></a>
-            <a className="site-text-link" href="#candidature">Rejoindre TAPÉ CRÉER ↗</a>
+            <a className="site-text-link" href="#candidature">Rejoindre TAPÉ CRÉER →</a>
           </div>
         </PageIntro>
 
@@ -132,7 +132,7 @@ export default function TalentsPage() {
                     <p>{talent.biography || 'Artiste et membre de la communauté TAPÉ CRÉER.'}</p>
                     <div className="talent-skill-tags">{talent.skills.slice(0, 4).map((skill) => <span key={skill}>{skill}</span>)}</div>
                     <div className="talent-card-actions">
-                      <a className="site-text-link" href={`talent.html?slug=${encodeURIComponent(talent.slug)}`}>Portfolio &amp; réalisations ↗</a>
+                      <a className="site-text-link" href={`talent.html?slug=${encodeURIComponent(talent.slug)}`}>Portfolio &amp; réalisations →</a>
                       <span>{talent.achievements.length} réalisation{talent.achievements.length === 1 ? '' : 's'}</span>
                     </div>
                     <small>Dans la communauté depuis le {readableDate(talent.created_at)}</small>
@@ -154,7 +154,7 @@ export default function TalentsPage() {
           <p className="page-eyebrow">UN ESPACE POUR ÉCLORE</p>
           <h2>Votre voix a sa place.<br /><em>La suite s’écrit ensemble.</em></h2>
           <p>Un talent ne se résume pas à un parcours déjà achevé. Nous sommes aussi à l’écoute des recherches en cours, des premières scènes et des collaborations qui commencent.</p>
-          <a className="site-button" href="#candidature">Présentez votre candidature ↗</a>
+          <a className="site-button" href="#candidature">Présentez votre candidature →</a>
         </section>
 
         <section className="application-section page-section" id="candidature">
@@ -171,7 +171,7 @@ export default function TalentsPage() {
             <label>Parlez-nous de votre parcours<textarea name="biography" rows={5} maxLength={3000} required /></label>
             <label>Portfolio <span>(facultatif, URL)</span><input name="portfolio_url" type="url" placeholder="https://" /></label>
             <label>Instagram <span>(facultatif, URL)</span><input name="instagram" type="url" placeholder="https://instagram.com/…" /></label>
-            <button className="site-button" type="submit" disabled={busy}>{busy ? 'Envoi…' : 'Envoyer ma candidature ↗'}</button>
+            <button className="site-button" type="submit" disabled={busy}>{busy ? 'Envoi…' : 'Envoyer ma candidature →'}</button>
             <p className="site-form-status" role="status">{status}</p>
           </form>
         </section>

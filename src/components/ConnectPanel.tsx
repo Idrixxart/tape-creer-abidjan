@@ -257,13 +257,13 @@ export default function ConnectPanel() {
               <div><strong>{displayName}</strong>{username && <span>@{username}</span>}</div>
             </div>
             <p>{user.email}</p>
-            <a href="index.html#modifier-profil">Modifier mon profil <span aria-hidden="true">↗</span></a>
+            <a href="index.html#modifier-profil">Modifier mon profil <span aria-hidden="true">→</span></a>
             <button type="button" onClick={() => void signOut()}>Déconnexion</button>
           </div>
         </details>
       ) : (
         <button className="site-connect" type="button" onClick={showAuth}>
-          Se connecter <span aria-hidden="true">↗</span>
+          Se connecter <span aria-hidden="true">→</span>
         </button>
       )}
 
@@ -313,7 +313,7 @@ export default function ConnectPanel() {
           <input id="account-auth-password" name="password" type="password" minLength={8} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} required />
           <div className="auth-actions">
             <button className="submit-button" type="submit" disabled={busy}>
-              {busy ? 'Patientez…' : mode === 'signup' ? 'Créer mon compte ↗' : 'Se connecter ↗'}
+              {busy ? 'Patientez…' : mode === 'signup' ? 'Créer mon compte →' : 'Se connecter →'}
             </button>
             <button
               className="auth-signup"

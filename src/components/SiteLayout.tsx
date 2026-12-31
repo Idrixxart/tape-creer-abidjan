@@ -25,7 +25,7 @@ export default function SiteLayout({ active, children }: SiteLayoutProps) {
       <footer className="site-page-footer">
         <a className="site-footer-brand" href="index.html#accueil">TAPÉ CRÉER<span>.</span></a>
         <span>Les idées prennent corps.</span>
-        <a href="admin.html">Espace administration ↗</a>
+        <a href="admin.html">Espace administration →</a>
         <small>© {new Date().getFullYear()} TAPÉ CRÉER · Abidjan, Côte d’Ivoire</small>
       </footer>
     </div>

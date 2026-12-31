@@ -90,7 +90,7 @@ export default function NewsPage() {
                 <p className="page-eyebrow">{featured.category} / {readableDate(featured.published_at || featured.created_at)}</p>
                 <h2><a href={`article.html?slug=${encodeURIComponent(featured.slug)}`}>{featured.title}</a></h2>
                 <p>{featured.excerpt}</p>
-                <a className="site-text-link" href={`article.html?slug=${encodeURIComponent(featured.slug)}`}>Lire l’article ↗</a>
+                <a className="site-text-link" href={`article.html?slug=${encodeURIComponent(featured.slug)}`}>Lire l’article →</a>
               </article>
             </div>
           ) : !loadError ? (
@@ -107,7 +107,7 @@ export default function NewsPage() {
                 <p className="page-eyebrow">{article.category} · {readableDate(article.published_at || article.created_at)}</p>
                 <h3><a href={`article.html?slug=${encodeURIComponent(article.slug)}`}>{article.title}</a></h3>
                 <p>{article.excerpt}</p>
-                <a className="site-text-link" href={`article.html?slug=${encodeURIComponent(article.slug)}`}>Continuer la lecture ↗</a>
+                <a className="site-text-link" href={`article.html?slug=${encodeURIComponent(article.slug)}`}>Continuer la lecture →</a>
               </EditorialCard>
             ))}
           </div>
@@ -117,7 +117,7 @@ export default function NewsPage() {
           <p className="page-eyebrow">02 / CONTRIBUER AU JOURNAL</p>
           <h2>Envie de prendre part<br /><em>à la suite ?</em></h2>
           <p>Présentez votre parcours et vos envies à l’équipe du label sur la page Talents.</p>
-          <a className="site-button" href="talents.html#candidature">Découvrir l’appel à talents ↗</a>
+          <a className="site-button" href="talents.html#candidature">Découvrir l’appel à talents →</a>
         </section>
       </div>
     </SiteLayout>
