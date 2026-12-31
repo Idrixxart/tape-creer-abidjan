@@ -1,9 +1,18 @@
 [
-  {"question":"Qui est TAPÉ CRÉER ?","answer":"TAPÉ CRÉER est une maison de création basée à Abidjan. Nous accompagnons les marques, entrepreneurs, artistes, labels et organisateurs dans leur identité, leur communication, leur développement et leur visibilité."},
-  {"question":"Quels sont vos principaux services ?","answer":"Nous proposons la création visuelle, le motion design, la vidéo, la création audio, la mode vestimentaire, la billetterie et l’accompagnement des labels."},
-  {"question":"Avez-vous une boutique en ligne ?","answer":"La boutique est en préparation. Les premiers drops seront annoncés sur la page Boutique lorsque leur lancement sera confirmé."},
-  {"question":"Comment demander une estimation ?","answer":"Depuis la page Services, ouvrez une prestation et utilisez « Voir l’estimation ». Vous pourrez consulter les travaux compris et télécharger une facture estimative en PDF."},
-  {"question":"Comment contacter TAPÉ CRÉER ?","answer":"Utilisez la page Contact pour renseigner vos coordonnées, votre profil, l’objet de la demande et la description de votre projet."},
-  {"question":"Pouvez-vous accompagner un label ou un artiste ?","answer":"Oui. Le pôle Labels accompagne l’identité artistique, le développement, la communication, la coproduction et les dispositifs de visibilité."},
-  {"question":"Quel est le taux de conversion utilisé ?","answer":"Les estimations utilisent le taux fixe de 1 € pour 655,957 FCFA, puis arrondissent les montants en euros."}
+  {
+    "question": "Comment obtenir un devis ?",
+    "reponse": "Vous pouvez utiliser le calculateur de devis directement sur le site pour obtenir une estimation rapide selon vos besoins."
+  },
+  {
+    "question": "Comment se connecter à mon espace client ?",
+    "reponse": "Cliquez sur le bouton Connexion ou demandez-moi simplement « Je veux me connecter » pour ouvrir la fenêtre de connexion."
+  },
+  {
+    "question": "Comment contacter l'équipe Tape Créer ?",
+    "reponse": "Vous pouvez envoyer un message via le formulaire de contact disponible sur le site."
+  },
+  {
+    "question": "Quels sont vos délais de réalisation ?",
+    "reponse": "Les délais dépendent du service choisi : en général 3 à 7 jours pour le design graphique, 5 à 14 jours pour le motion design, et plusieurs semaines pour le développement web."
+  }
 ]

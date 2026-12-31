@@ -1,23 +1,23 @@
 [
-  {"name":"Création de logo","category":"Création visuelle","minimum":30000},
-  {"name":"Identité visuelle","category":"Création visuelle","minimum":45000},
-  {"name":"Affiche publicitaire ou événementielle","category":"Création visuelle","minimum":14990},
-  {"name":"Flyer ou dépliant","category":"Création visuelle","minimum":14990},
-  {"name":"Carte de visite","category":"Création visuelle","minimum":9900},
-  {"name":"Visuels réseaux sociaux","category":"Création visuelle","minimum":14990},
-  {"name":"Shooting et retouche","category":"Création visuelle","minimum":30000},
-  {"name":"Création graphique 2D","category":"Création visuelle","minimum":19990},
-  {"name":"Création graphique 3D","category":"Création visuelle","minimum":30000},
-  {"name":"Montage vidéo","category":"Vidéo et Motion Design","minimum":10000},
-  {"name":"Editing et assemblage","category":"Vidéo et Motion Design","minimum":10000},
-  {"name":"Motion design","category":"Vidéo et Motion Design","minimum":15000},
-  {"name":"Animation de logo","category":"Vidéo et Motion Design","minimum":15000},
-  {"name":"Animation 2D","category":"Vidéo et Motion Design","minimum":15000},
-  {"name":"Animation 3D","category":"Vidéo et Motion Design","minimum":30000},
-  {"name":"Vidéo publicitaire","category":"Vidéo et Motion Design","minimum":30000},
-  {"name":"Mixage audio","category":"Création audio","minimum":null},
-  {"name":"Pré-mixage","category":"Création audio","minimum":null},
-  {"name":"Création sonore","category":"Création audio","minimum":null},
-  {"name":"Création de beat","category":"Création audio","minimum":null,"availability":"BIENTÔT DISPONIBLE"},
-  {"name":"ÉLABORATION","category":"Accompagnement","minimum":35000,"usualMinimum":80000}
+  {
+    "id": "design-graphique",
+    "nom": "Design Graphique & Identité Visuelle",
+    "description": "Création de logos, chartes graphiques, affiches publicitaires et supports de communication adaptés aux marques.",
+    "delai_moyen": "3 à 7 jours",
+    "action": "open_services"
+  },
+  {
+    "id": "motion-design",
+    "nom": "Motion Design & Vidéo",
+    "description": "Animations 2D/3D, teasers promotionnels, habillages vidéo et montages dynamiques pour les réseaux sociaux.",
+    "delai_moyen": "5 à 14 jours",
+    "action": "open_services"
+  },
+  {
+    "id": "dev-web",
+    "nom": "Développement Web & Applications",
+    "description": "Conception de sites vitrines, plateformes interactives et applications web sur mesure.",
+    "delai_moyen": "2 à 6 semaines",
+    "action": "open_services"
+  }
 ]

@@ -40,6 +40,14 @@ export default defineConfig({
   base: process.env.GITHUB_ACTIONS === 'true' ? '/tape-creer-abidjan/' : '/',
   plugins: [react(), localPageAliasPlugin],
   publicDir: 'public',
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost/tape-creer/wamp',
+        changeOrigin: true
+      }
+    }
+  },
   build: {
     emptyOutDir: true,
     chunkSizeWarningLimit: 750,

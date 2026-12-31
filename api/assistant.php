@@ -1,98 +1,172 @@
 <?php
 declare(strict_types=1);
 
-ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization');
 
-$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-if ($method !== 'POST') {
-    header('Allow: POST');
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['error' => 'Méthode non autorisée.']);
     exit;
 }
 
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '') {
-    header('Access-Control-Allow-Origin: ' . $origin);
-    header('Vary: Origin');
+function load_env(string $path): void {
+    if (!is_file($path)) return;
+    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if (!$lines) return;
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '' || str_starts_with($line, '#')) continue;
+        [$name, $value] = array_pad(explode('=', $line, 2), 2, '');
+        $name = trim($name);
+        $value = trim($value, " \t\n\r\0\x0B\"'");
+        if ($name !== '' && getenv($name) === false) {
+            putenv("$name=$value");
+            $_ENV[$name] = $value;
+        }
+    }
 }
-header('Access-Control-Allow-Headers: Content-Type');
 
-$raw = file_get_contents('php://input', false, null, 0, 8001);
-if (!is_string($raw) || strlen($raw) > 8000) {
-    http_response_code(413);
-    echo json_encode(['error' => 'Votre message est trop long.']);
+$rootDir = dirname(__DIR__);
+$candidates = [dirname(__DIR__), dirname(__DIR__, 2)];
+foreach ($candidates as $dir) {
+    if (is_dir($dir . '/knowledge')) {
+        $rootDir = $dir;
+        break;
+    }
+}
+load_env($rootDir . '/.env');
+
+$apiKey = getenv('GEMINI_API_KEY') ?: ($_ENV['GEMINI_API_KEY'] ?? '');
+$model = getenv('GEMINI_MODEL') ?: ($_ENV['GEMINI_MODEL'] ?? 'gemini-3.1-flash-lite-preview');
+if ($apiKey === '') {
+    echo json_encode([
+        'reply' => 'Lia est temporairement indisponible (clé API non configurée). Vous pouvez utiliser le menu pour accéder aux Services, au calculateur de devis ou au formulaire de contact.',
+        'actions' => [],
+        'suggestions' => ['Voir les services', 'Calculer un devis', 'Contacter Tape Créer'],
+        'fallback' => true
+    ], JSON_UNESCAPED_UNICODE);
     exit;
 }
-$payload = json_decode($raw, true);
-$message = is_array($payload) ? trim((string)($payload['message'] ?? '')) : '';
-if ($message === '' || mb_strlen($message) > 1000) {
-    http_response_code(422);
-    echo json_encode(['error' => 'Écrivez un message compris entre 1 et 1000 caractères.']);
+
+$payload = json_decode(file_get_contents('php://input') ?: '{}', true);
+$userMessage = trim((string)($payload['message'] ?? ''));
+$history = is_array($payload['history'] ?? null) ? $payload['history'] : [];
+$currentPage = (string)($payload['currentPage'] ?? 'accueil');
+if ($userMessage === '') {
+    http_response_code(400);
+    echo json_encode(['error' => 'Message vide.']);
     exit;
 }
 
-$faqPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'knowledge' . DIRECTORY_SEPARATOR . 'faq.json';
-$servicesPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'knowledge' . DIRECTORY_SEPARATOR . 'services.json';
-$faq = is_file($faqPath) ? json_decode((string)file_get_contents($faqPath), true) : [];
-$services = is_file($servicesPath) ? json_decode((string)file_get_contents($servicesPath), true) : [];
+$servicesJson = @file_get_contents($rootDir . '/knowledge/services.json') ?: '[]';
+$faqJson = @file_get_contents($rootDir . '/knowledge/faq.json') ?: '[]';
+$systemPrompt = <<<PROMPT
+Tu es Lia, l'assistante IA officielle du site Tape Créer.
+Ton rôle est d'aider les visiteurs en français, de manière claire, chaleureuse, concise et professionnelle.
 
-$normalized = mb_strtolower(trim(preg_replace('/[^\pL\pN\s]/u', ' ', $message)));
-$answer = null;
-$matchedFaq = [];
+Règles strictes :
+1. Base tes réponses UNIQUEMENT sur les services et FAQ ci-dessous. Si une information manque, dis-le honnêtement et propose le calculateur ou le formulaire de contact.
+2. Lorsque l'utilisateur demande de voir les services, se connecter, calculer un devis ou contacter l'équipe, appelle la fonction correspondante.
+3. Si l'utilisateur écrit « Je veux me connecter », appelle impérativement open_login et confirme que la fenêtre est ouverte.
+4. Adapte tes recommandations aux besoins exprimés.
+5. Page actuelle : {$currentPage}.
 
-foreach (is_array($faq) ? $faq : [] as $item) {
-    $question = mb_strtolower((string)($item['question'] ?? ''));
-    $terms = array_values(array_filter(explode(' ', preg_replace('/[^\pL\pN\s]/u', ' ', $question))));
-    $score = 0;
-    foreach ($terms as $term) {
-        if (mb_strlen($term) >= 4 && mb_stripos($normalized, $term) !== false) {
-            $score++;
-        }
+Services disponibles (JSON) :
+{$servicesJson}
+
+FAQ (JSON) :
+{$faqJson}
+PROMPT;
+
+$contents = [];
+foreach (array_slice($history, -10) as $turn) {
+    $role = ($turn['role'] ?? 'user') === 'assistant' ? 'model' : 'user';
+    $text = trim((string)($turn['text'] ?? ''));
+    if ($text !== '') $contents[] = ['role' => $role, 'parts' => [['text' => $text]]];
+}
+$contents[] = ['role' => 'user', 'parts' => [['text' => $userMessage]]];
+
+$tools = [[
+    'functionDeclarations' => [
+        ['name' => 'open_services', 'description' => 'Ouvre la page Services.', 'parameters' => ['type' => 'OBJECT', 'properties' => new stdClass()]],
+        ['name' => 'open_temps_tab', 'description' => 'Ouvre l’onglet Temps s’il existe.', 'parameters' => ['type' => 'OBJECT', 'properties' => new stdClass()]],
+        ['name' => 'open_login', 'description' => 'Ouvre la fenêtre de connexion.', 'parameters' => ['type' => 'OBJECT', 'properties' => new stdClass()]],
+        ['name' => 'open_quote_calculator', 'description' => 'Ouvre le calculateur de devis.', 'parameters' => ['type' => 'OBJECT', 'properties' => new stdClass()]],
+        ['name' => 'open_contact_form', 'description' => 'Ouvre le formulaire de contact.', 'parameters' => ['type' => 'OBJECT', 'properties' => new stdClass()]]
+    ]
+]];
+
+$requestBody = [
+    'systemInstruction' => ['parts' => [['text' => $systemPrompt]]],
+    'contents' => $contents,
+    'tools' => $tools,
+    'generationConfig' => ['temperature' => 0.4, 'maxOutputTokens' => 450]
+];
+$url = sprintf('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s', rawurlencode($model), rawurlencode($apiKey));
+
+$ch = curl_init($url);
+curl_setopt_array($ch, [
+    CURLOPT_POST => true,
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+    CURLOPT_POSTFIELDS => json_encode($requestBody, JSON_UNESCAPED_UNICODE),
+    CURLOPT_TIMEOUT => 20,
+    CURLOPT_SSL_VERIFYPEER => true
+]);
+$response = curl_exec($ch);
+$httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$curlError = curl_error($ch);
+curl_close($ch);
+
+if ($response === false || $httpCode === 429 || $httpCode >= 500 || $httpCode === 404) {
+    $reply = $httpCode === 429
+        ? 'Le quota gratuit de Lia est momentanément atteint.'
+        : 'Je rencontre une difficulté technique pour joindre Gemini en ce moment.';
+    $actions = [];
+    if (preg_match('/connect|login|connexion/i', $userMessage)) {
+        $actions[] = ['name' => 'open_login', 'args' => []];
+        $reply = 'J’ouvre la fenêtre de connexion pour vous.';
     }
-    if ($score >= 2) {
-        $matchedFaq[] = [(int)$score, (string)($item['answer'] ?? '')];
-    }
+    echo json_encode([
+        'reply' => $reply,
+        'actions' => $actions,
+        'suggestions' => ['Voir les services', 'Je veux me connecter', 'Calculer un devis', 'Contacter Tape Créer'],
+        'fallback' => true,
+        'debug' => $curlError ?: "HTTP $httpCode"
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
 }
 
-if ($matchedFaq) {
-    usort($matchedFaq, static fn($a, $b) => $b[0] <=> $a[0]);
-    $answer = $matchedFaq[0][1];
-}
-
-if (!$answer) {
-    $matchedServices = [];
-    foreach (is_array($services) ? $services : [] as $service) {
-        $name = mb_strtolower((string)($service['name'] ?? ''));
-        if ($name !== '' && mb_stripos($normalized, $name) !== false) {
-            $matchedServices[] = $service;
-        }
-    }
-    if ($matchedServices) {
-        $lines = [];
-        foreach (array_slice($matchedServices, 0, 4) as $service) {
-            $minimum = $service['minimum'];
-            $price = $minimum === null
-                ? 'Tarif sur demande'
-                : number_format((float)$minimum, 0, ',', ' ') . ' FCFA et plus';
-            $availability = !empty($service['availability']) ? ' — ' . $service['availability'] : '';
-            $lines[] = $service['name'] . ' : ' . $price . $availability;
-        }
-        $answer = "Voici les prestations correspondantes :\n" . implode("\n", $lines);
+$data = json_decode($response, true);
+$parts = $data['candidates'][0]['content']['parts'] ?? [];
+$replyParts = [];
+$actions = [];
+foreach ($parts as $part) {
+    if (isset($part['text']) && trim($part['text']) !== '') $replyParts[] = trim($part['text']);
+    if (isset($part['functionCall']['name'])) {
+        $actions[] = ['name' => $part['functionCall']['name'], 'args' => $part['functionCall']['args'] ?? []];
     }
 }
-
-if (!$answer) {
-    if (preg_match('/(prix|tarif|co[uû]te|budget)/u', $normalized)) {
-        $answer = 'Les prestations visuelles commencent généralement entre 9 990 FCFA et 45 000 FCFA selon la complexité. Les prestations vidéo commencent à 10 000 FCFA. Pour un prix précis, dites-moi le service souhaité.';
-    } elseif (preg_match('/(label|artiste|musicien|rappeur|talent)/u', $normalized)) {
-        $answer = 'TAPÉ CRÉER accompagne les artistes et labels dans l’identité artistique, le développement, la communication, la coproduction et la visibilité.';
-    } elseif (preg_match('/(contact|brief|projet|collaboration|entreprise|marque)/u', $normalized)) {
-        $answer = 'Pour lancer une collaboration, utilisez la page Contact. Indiquez votre profil, le type de projet, vos objectifs et vos délais.';
-    } else {
-        $answer = 'Je peux vous aider à découvrir les services, tarifs, accompagnements, prestations et possibilités de collaboration de TAPÉ CRÉER. Quel est votre besoin précis ?';
-    }
+$reply = implode("\n\n", $replyParts);
+if ($reply === '' && $actions) {
+    $names = array_column($actions, 'name');
+    if (in_array('open_login', $names, true)) $reply = 'J’ouvre la fenêtre de connexion pour vous.';
+    elseif (in_array('open_services', $names, true)) $reply = 'Je vous ouvre la page Services.';
+    elseif (in_array('open_quote_calculator', $names, true)) $reply = 'J’ouvre le calculateur de devis.';
+    elseif (in_array('open_contact_form', $names, true)) $reply = 'J’ouvre le formulaire de contact.';
 }
+if ($reply === '') $reply = 'Je n’ai pas trouvé de réponse précise. Pouvez-vous reformuler votre question ?';
 
-echo json_encode(['answer' => $answer, 'source' => 'knowledge-base'], JSON_UNESCAPED_UNICODE);
+echo json_encode([
+    'reply' => $reply,
+    'actions' => $actions,
+    'suggestions' => ['Quels sont vos services ?', 'Calculer un devis', 'Contacter Tape Créer'],
+    'fallback' => false
+], JSON_UNESCAPED_UNICODE);
