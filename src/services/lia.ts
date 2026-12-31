@@ -66,6 +66,18 @@ export async function askLia(params: {
 
 async function askLocalKnowledge(message: string): Promise<LiaResponse> {
   const normalized = message.toLocaleLowerCase('fr');
+  if (/connect|connexion|se connecter|espace client|login/.test(normalized)) {
+    return fallbackResponse('Je peux ouvrir la fenêtre de connexion pour vous.', [{ name: 'open_login', args: {} }]);
+  }
+  if (/devis|prix|tarif|budget/.test(normalized)) {
+    return fallbackResponse('Je vous ouvre le calculateur de devis pour estimer votre projet.', [{ name: 'open_quote_calculator', args: {} }]);
+  }
+  if (/contact|contacter|email|téléphone/.test(normalized)) {
+    return fallbackResponse('Je vous ouvre le formulaire de contact.', [{ name: 'open_contact_form', args: {} }]);
+  }
+  if (/service|design|graphique|motion|vidéo|web|application/.test(normalized)) {
+    return fallbackResponse('Je vous ouvre les services Tape Créer.', [{ name: 'open_services', args: {} }]);
+  }
   try {
     const [faqResponse, servicesResponse] = await Promise.all([
       fetch(`${import.meta.env.BASE_URL}knowledge/faq.json`),
