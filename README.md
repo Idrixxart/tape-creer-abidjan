@@ -115,6 +115,17 @@ npm run preview
 
 Les fichiers prêts à être déployés sont générés dans `dist/`.
 
+## Structure principale
+
+- `index.html` : accueil, boutique, labels, contact et moteur d’interfaces
+- `public/assets/styles.css` : charte graphique, responsive et animations légères
+- `public/assets/app.js` : navigation, galerie, formulaire et interactions
+- `src/estimate.ts` : catalogue, conversions FCFA/euro et factures PDF
+- `public/assets/images/` : images de couverture
+- `public/assets/videos/` : séquences vidéo optimisées
+- `api/` et `wamp/api/` : endpoints PHP de contact
+- `supabase/` : schéma de données
+
 ## Configuration optionnelle Supabase
 
 Copiez `.env.example` vers `.env` puis renseignez :
