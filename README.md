@@ -134,3 +134,10 @@ Copiez `.env.example` vers `.env` puis renseignez :
 - `VITE_SUPABASE_ANON_KEY`
 
 Les connexions et inscriptions utilisent Supabase lorsque ces variables sont configurées.
+
+## Assistant LIA
+
+LIA utilise d’abord `api/assistant.php` ou `wamp/api/assistant.php` avec les bases locales
+`knowledge/faq.json` et `knowledge/services.json`. Aucune clé IA n’est nécessaire pour
+fonctionner sur GitHub Pages : les réponses sont alors calculées depuis les données locales.
+Ne stockez jamais de clé secrète dans les fichiers JavaScript ou dans `public/`.
