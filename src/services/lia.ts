@@ -4,20 +4,24 @@ export type LiaAnswer = {
 };
 
 export async function askLia(message: string): Promise<LiaAnswer> {
-  try {
-    const response = await fetch(`${import.meta.env.BASE_URL}api/assistant.php`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message })
-    });
-    if (response.ok) {
-      const data = await response.json();
-      if (typeof data.answer === 'string') {
-        return { answer: data.answer, source: 'api' };
+  const hostname = window.location.hostname;
+  const canUsePhpApi = hostname === 'localhost' || hostname === '127.0.0.1' || hostname.endsWith('.local');
+  if (canUsePhpApi) {
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/assistant.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message })
+      });
+      if (response.ok) {
+        const data = await response.json();
+        if (typeof data.answer === 'string') {
+          return { answer: data.answer, source: 'api' };
+        }
       }
+    } catch {
+      // Static or unavailable PHP hosting falls back to public knowledge files.
     }
-  } catch {
-    // Static hosting falls back to public knowledge files.
   }
 
   const normalized = message.toLocaleLowerCase('fr');
@@ -33,7 +37,12 @@ export async function askLia(message: string): Promise<LiaAnswer> {
         item.question.toLocaleLowerCase('fr').split(/\W+/).filter((word: string) => word.length > 4).some((word: string) => normalized.includes(word))
       );
       if (match) return { answer: match.answer, source: 'knowledge-base' };
-      const serviceMatch = services.find((service: { name: string }) => normalized.includes(service.name.toLocaleLowerCase('fr')));
+      const serviceMatch = services.find((service: { name: string }) => {
+        const name = service.name.toLocaleLowerCase('fr');
+        if (normalized.includes(name)) return true;
+        const keyWords = name.split(/\W+/).filter((word: string) => word.length >= 5);
+        return keyWords.some((word: string) => normalized.includes(word));
+      });
       if (serviceMatch) {
         const answer = serviceMatch.minimum === null
           ? `${serviceMatch.name} est disponible sur demande. ${serviceMatch.availability ? 'Information : ' + serviceMatch.availability + '.' : ''}`
