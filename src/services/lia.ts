@@ -31,32 +31,37 @@ export async function askLia(params: {
   history: LiaMessage[];
   currentPage?: string;
 }): Promise<LiaResponse> {
-  try {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: params.message,
-        history: params.history.slice(-10).map((message) => ({
-          role: message.role,
-          text: message.text
-        })),
-        currentPage: params.currentPage ?? 'accueil'
-      })
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json() as Partial<LiaResponse>;
-    return {
-      reply: typeof data.reply === 'string' ? data.reply : 'Je suis temporairement indisponible.',
-      actions: Array.isArray(data.actions) ? data.actions : [],
-      suggestions: Array.isArray(data.suggestions)
-        ? data.suggestions
-        : ['Voir les services', 'Calculer un devis', 'Je veux me connecter'],
-      fallback: Boolean(data.fallback)
-    };
-  } catch {
-    return askLocalKnowledge(params.message);
+  const hostname = window.location.hostname;
+  const canUsePhpApi = hostname === 'localhost' || hostname === '127.0.0.1' || hostname.endsWith('.local');
+  if (canUsePhpApi) {
+    try {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: params.message,
+          history: params.history.slice(-10).map((message) => ({
+            role: message.role,
+            text: message.text
+          })),
+          currentPage: params.currentPage ?? 'accueil'
+        })
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json() as Partial<LiaResponse>;
+      return {
+        reply: typeof data.reply === 'string' ? data.reply : 'Je suis temporairement indisponible.',
+        actions: Array.isArray(data.actions) ? data.actions : [],
+        suggestions: Array.isArray(data.suggestions)
+          ? data.suggestions
+          : ['Voir les services', 'Calculer un devis', 'Je veux me connecter'],
+        fallback: Boolean(data.fallback)
+      };
+    } catch {
+      return askLocalKnowledge(params.message);
+    }
   }
+  return askLocalKnowledge(params.message);
 }
 
 async function askLocalKnowledge(message: string): Promise<LiaResponse> {
