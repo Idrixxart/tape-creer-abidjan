@@ -20,7 +20,7 @@ const disciplines = [
   {
     name: 'Danse urbaine & chorégraphie',
     short: '02 / MOUVEMENT',
-    symbol: '→',
+    symbol: '⏎',
     hue: 'paper',
     practices: ['Danse urbaine et freestyle', 'Chorégraphie et composition', 'Danse contemporaine', 'Improvisation et battles', 'Performances pour la scène et l’image'],
     techniques: 'Travail du rythme, isolations, ancrage, écoute collective, improvisation, composition dans l’espace et recherche du geste.',
@@ -140,7 +140,7 @@ const disciplines = [
   {
     name: 'Événementiel & production culturelle',
     short: '14 / TRANSMISSION',
-    symbol: '→',
+    symbol: '⏎',
     hue: 'paper',
     practices: ['Concerts et showcases', 'Expositions et rencontres', 'Production et coordination', 'Médiation culturelle', 'Programmation collective'],
     techniques: 'Conception, repérage, budget, coordination d’équipe, technique, accueil, communication et attention aux publics.',
@@ -248,7 +248,7 @@ export default function ArtPage() {
         >
           <div className="page-intro-links">
             <a className="site-button" href="#disciplines">Parcourir les disciplines <span aria-hidden="true">↓</span></a>
-            <a className="site-text-link" href="talents.html#candidature">Proposer une création →</a>
+            <a className="site-text-link" href="talents.html#candidature">Proposer une création ⏎</a>
           </div>
         </PageIntro>
 
@@ -284,7 +284,7 @@ export default function ArtPage() {
                   <div><h4>Techniques &amp; recherche</h4><p>{discipline.techniques}</p></div>
                   <div><h4>Ce que l’on peut créer</h4><p>{discipline.possibilities}</p></div>
                   <div className="discipline-example"><h4>Pistes de création</h4><p>{discipline.examples}</p></div>
-                  <a className="site-text-link" href="#participer">Imaginer quelque chose dans cet univers →</a>
+                  <a className="site-text-link" href="#participer">Imaginer quelque chose dans cet univers ⏎</a>
                 </div>
               </details>
             ))}
@@ -329,7 +329,7 @@ export default function ArtPage() {
             <p className="page-eyebrow">03 / PARTICIPER</p>
             <h2>Une idée en tête ?<br /><em>Faisons-la exister.</em></h2>
             <p>Partagez une création, une recherche en cours ou une proposition de collaboration. Les propositions reçues sont examinées par l’équipe du label.</p>
-            <a className="site-text-link" href="talents.html#candidature">Découvrir l’appel à talents →</a>
+            <a className="site-text-link" href="talents.html#candidature">Découvrir l’appel à talents ⏎</a>
           </div>
           <form className="editorial-form" onSubmit={(event) => void submitProposal(event)}>
             <label>Votre nom<input name="name" autoComplete="name" maxLength={100} required /></label>
@@ -338,7 +338,7 @@ export default function ArtPage() {
             <label>Discipline<select name="discipline" required defaultValue=""><option value="" disabled>Choisir une discipline</option>{disciplines.map((item) => <option key={item.name}>{item.name}</option>)}</select></label>
             <label>Quelques mots sur votre idée<textarea name="description" rows={4} maxLength={3000} required /></label>
             <label>Lien vers une création ou un portfolio <span>(facultatif, URL)</span><input name="media_url" type="url" placeholder="https://" /></label>
-            <button className="site-button" type="submit" disabled={submitting}>{submitting ? 'Envoi…' : 'Envoyer ma proposition →'}</button>
+            <button className="site-button" type="submit" disabled={submitting}>{submitting ? 'Envoi…' : 'Envoyer ma proposition ⏎'}</button>
             <p className="site-form-status" role="status">{formStatus}</p>
           </form>
         </section>

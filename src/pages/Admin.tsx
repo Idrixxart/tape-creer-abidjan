@@ -540,7 +540,7 @@ export default function AdminPage() {
             <form className="editorial-form" onSubmit={(event) => void signIn(event)}>
               <label>E-mail<input name="email" type="email" autoComplete="email" required /></label>
               <label>Mot de passe<input name="password" type="password" autoComplete="current-password" required /></label>
-              <button className="site-button" type="submit">Se connecter →</button>
+              <button className="site-button" type="submit">Se connecter ⏎</button>
             </form>
           </section>
         ) : (
