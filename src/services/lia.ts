@@ -40,7 +40,7 @@ export async function askLia(message: string): Promise<LiaAnswer> {
       const serviceMatch = services.find((service: { name: string }) => {
         const name = service.name.toLocaleLowerCase('fr');
         if (normalized.includes(name)) return true;
-        const keyWords = name.split(/\W+/).filter((word: string) => word.length >= 5);
+        const keyWords = name.split(/\W+/).filter((word: string) => word.length >= 4);
         return keyWords.some((word: string) => normalized.includes(word));
       });
       if (serviceMatch) {
